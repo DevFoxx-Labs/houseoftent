@@ -1,0 +1,174 @@
+/*
+ * Landing-page motion (DESIGN.md §7) — CSS only, no JavaScript library. Same rules as the
+ * Magh Mela site:
+ * - Only `transform` and `opacity` animate. Hover utilities use the separate `translate`/`scale`
+ *   properties (Tailwind v4), so they combine with these keyframes.
+ * - The page is complete without any of this: every rule that hides or moves something lives
+ *   inside `prefers-reduced-motion: no-preference` AND `@supports (animation-timeline: view())`.
+ * - Scroll-linked effects follow the scroll position, so nothing plays on its own except the
+ *   short hero load-in (once) and the lantern glow (stops with reduced motion).
+ */
+
+/* ───────────── Keyframes ───────────── */
+@keyframes ht-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes ht-load {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes ht-depth-copy {
+  to { opacity: 0; transform: translateY(-12vh) scale(0.97); }
+}
+@keyframes ht-depth-bg {
+  to { transform: translateY(10vh) scale(1.08); }
+}
+@keyframes ht-rise {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes ht-word {
+  from { opacity: 0; transform: translateY(0.7em); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes ht-rule {
+  from { transform: scaleX(0); }
+  to { transform: none; }
+}
+@keyframes ht-img-parallax {
+  from { transform: translateY(-6%) scale(1.14); }
+  to { transform: translateY(6%) scale(1.14); }
+}
+@keyframes ht-banner-img {
+  from { transform: translateY(-10%); }
+  to { transform: translateY(10%); }
+}
+@keyframes ht-tilt {
+  from { opacity: 0; transform: perspective(1100px) translateY(60px) rotateX(14deg) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes ht-icon-hop {
+  0% { opacity: 0; transform: translateY(14px) scale(0.6); }
+  60% { opacity: 1; transform: translateY(-5px) scale(1.08); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes ht-line {
+  from { transform: scaleY(0); }
+  to { transform: none; }
+}
+@keyframes ht-glow {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 0.9; transform: scale(1.06); }
+}
+
+/* ───────────── Static base (always) ───────────── */
+.ht-progress {
+  display: none;
+}
+.ht-word {
+  display: inline-block;
+}
+
+/* ───────────── Motion (only where welcome and supported) ───────────── */
+@media (prefers-reduced-motion: no-preference) {
+  /* Hero load-in: once, staggered by --i. Works without scroll timelines. */
+  .ht-load {
+    animation: ht-load 0.8s var(--ease-camp, ease-out) both;
+    animation-delay: calc(var(--i, 0) * 110ms);
+  }
+
+  /* Lantern glow behind the closing title. */
+  .ht-glow {
+    animation: ht-glow 6s ease-in-out infinite;
+  }
+
+  @supports (animation-timeline: view()) {
+    .ht-progress {
+      display: block;
+      position: fixed;
+      inset: 0 0 auto 0;
+      height: 3px;
+      z-index: 60;
+      background: var(--accent);
+      transform-origin: 0 50%;
+      animation: ht-progress linear both;
+      animation-timeline: scroll(root);
+    }
+
+    /* Hero depth: copy rises and fades, the photo drifts slower than the page. */
+    .ht-hero {
+      view-timeline: --ht-hero block;
+    }
+    .ht-depth-copy {
+      animation: ht-depth-copy linear both;
+      animation-timeline: --ht-hero;
+      animation-range: exit 0% exit 80%;
+    }
+    .ht-depth-bg {
+      animation: ht-depth-bg linear both;
+      animation-timeline: --ht-hero;
+      animation-range: exit 0% exit 100%;
+    }
+
+    .ht-rise {
+      animation: ht-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 5% entry 55%;
+      animation-delay: calc(var(--i, 0) * 40ms);
+    }
+    .ht-tilt {
+      animation: ht-tilt linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+    .ht-word {
+      animation: ht-word linear both;
+      animation-timeline: view();
+      animation-range: entry calc(10% + var(--i, 0) * 4%) entry calc(45% + var(--i, 0) * 4%);
+    }
+    .ht-rule {
+      transform-origin: 0 50%;
+      animation: ht-rule linear both;
+      animation-timeline: view();
+      animation-range: entry 20% entry 80%;
+    }
+    [dir="rtl"] .ht-rule {
+      transform-origin: 100% 50%;
+    }
+    .ht-icon-hop {
+      animation: ht-icon-hop linear both;
+      animation-timeline: view();
+      animation-range: entry 10% entry 60%;
+    }
+    /* Photo drifts inside its frame while the card crosses the screen. Frame must clip. */
+    .ht-img-parallax {
+      animation: ht-img-parallax linear both;
+      animation-timeline: view();
+    }
+    .ht-banner-img {
+      animation: ht-banner-img linear both;
+      animation-timeline: view();
+    }
+    /* Day timeline: the vertical line draws down as you read. */
+    .ht-line {
+      transform-origin: 50% 0;
+      animation: ht-line linear both;
+      animation-timeline: view();
+      animation-range: entry 30% cover 70%;
+    }
+
+    /* Inside horizontal scrollers the block timeline never moves: keep those visible. */
+    .scroll-row .ht-rise,
+    .scroll-row .ht-tilt {
+      animation: none;
+    }
+    @media (width >= 48rem) {
+      .scroll-row .ht-rise {
+        animation: ht-rise linear both;
+        animation-timeline: view();
+        animation-range: entry 5% entry 55%;
+      }
+    }
+  }
+}

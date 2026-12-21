@@ -1,26 +1,182 @@
 @import "tailwindcss";
+/* Landing-page motion: scroll-driven CSS, static without support or with reduced motion. */
+@import "./motion.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/*
+ * `dark:` = the "lantern night" theme (DESIGN.md §3.3): the header switch sets
+ * <html data-theme="dark|light">; without it the device setting decides.
+ */
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(html:not([data-theme="light"]), html:not([data-theme="light"]) *) {
+      @slot;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/*
+ * House of Tent design tokens — "Canvas & Geru" (docs/design/DESIGN.md §3).
+ * Contrast pairs were measured (WCAG AA), see the table in DESIGN.md §3.2.
+ * Bright saffron is decorative only: `accent-text` for text, `accent-icon` for icons.
+ */
+:root {
+  --paper: #fbf6ee;
+  --paper-raised: #fffcf7;
+  --sand: #f4e8d6;
+  --line: #e6d7c2;
+  --ink: #2a1a10;
+  --ink-muted: #5b4433;
+  --ink-subtle: #765f4e;
+  --brand: #8c3a14;
+  --brand-deep: #5c240f;
+  --brand-ink: #f6e6d2;
+  --accent: #e0912f;
+  --accent-icon: #b4621f;
+  --accent-text: #97491a;
+  --night: #1d2836;
+  color-scheme: light;
+}
+
+/* "Lantern night": canvas lit from inside, deep indigo sky. */
+:root {
+  @variant dark {
+    --paper: #14100d;
+    --paper-raised: #1e1813;
+    --sand: #2a2019;
+    --line: #3b2e24;
+    --ink: #f3e9dc;
+    --ink-muted: #bba893;
+    --ink-subtle: #a5917d;
+    --brand: #a8481a;
+    --brand-deep: #4a1d0c;
+    --brand-ink: #f6e6d2;
+    --accent: #f0a043;
+    --accent-icon: #eda552;
+    --accent-text: #efad5e;
+    --night: #141c27;
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-raised: var(--paper-raised);
+  --color-sand: var(--sand);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-subtle: var(--ink-subtle);
+  --color-brand: var(--brand);
+  --color-brand-deep: var(--brand-deep);
+  --color-brand-ink: var(--brand-ink);
+  --color-accent: var(--accent);
+  --color-accent-icon: var(--accent-icon);
+  --color-accent-text: var(--accent-text);
+  --color-night: var(--night);
+
+  /* Latin first; Devanagari (Hindi notices) comes from the second family via unicode-range. */
+  --font-serif: var(--font-caslon), var(--font-tiro), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-mukta), var(--font-mukta-deva), system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --ease-camp: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent-icon);
+    outline-offset: 2px;
+  }
+  /* Devanagari needs room for matras; no tracking or uppercase on eyebrows. */
+  :lang(hi) {
+    line-height: 1.7;
+  }
+  :lang(hi) .eyebrow {
+    letter-spacing: normal;
+    text-transform: none;
+  }
+}
+
+@utility container-camp {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (width >= 48rem) {
+    padding-inline: 2rem;
+  }
+  @media (width >= 80rem) {
+    padding-inline: 3.5rem;
+  }
+}
+
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+/*
+ * Canvas texture for photo placeholders and the stripe motif: warm gradients only, no image
+ * request, no layout cost. Tent-canvas stripes, like the red-bordered Kalpvasi tents.
+ */
+@utility canvas-motif {
+  background-color: var(--sand);
+  background-image:
+    radial-gradient(circle at 85% 10%, color-mix(in oklab, var(--accent) 35%, transparent), transparent 45%),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 34px,
+      color-mix(in oklab, var(--brand) 10%, transparent) 34px 36px
+    ),
+    linear-gradient(to bottom, color-mix(in oklab, var(--paper) 40%, transparent), color-mix(in oklab, var(--brand) 18%, transparent));
+}
+
+/* Horizontal swipe rows (mobile): scrollable, no visible bar. */
+@utility scroll-row {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Below-the-fold sections skip layout until near the viewport (DESIGN.md §10). */
+@utility defer-render {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 700px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* <details> FAQ: hide the default marker; our chevron icon turns instead. */
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
 }

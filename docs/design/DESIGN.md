@@ -1,0 +1,197 @@
+# House of Tent — Design Document (v1)
+
+| | |
+|---|---|
+| **Status** | v1, 2026-12-22 — landing page built from this spec |
+| **Sister project** | Magh Mela site (`../maaghmela`) — same stack, structure, motion rules and quality bars |
+| **Stack** | Next.js 16.5 (App Router) · React 19.3 · Tailwind CSS 4.3 · TypeScript |
+| **Icons** | Hugeicons free set only (`@hugeicons/react` + `@hugeicons/core-free-icons`) |
+| **Product** | [PRD](../plan/PRD.md) |
+
+## 1. Product, audience, voice
+
+House of Tent rents its own tents and pandals inside the Magh Mela so visitors can live
+alongside Kalpvasis for a few nights. Audience and personas: PRD §4.
+
+**Feel:** a warm canvas tent at dawn and a lantern-lit tent at night. Honest and simple — never a
+resort. Mood words: *canvas, geru, marigold, mist, lantern, river, rhythm.*
+
+**Voice rules**
+- Invite guests to live **alongside** Kalpvasis. Never "become a Kalpvasi", never sell the vow.
+- Plain words, short sentences, no superlatives. Words we use: *stay, camp, simple, rhythm,
+  canvas, alongside, customs*. Words we avoid: *luxury, glamping, package, exclusive, spiritual tourism*.
+- Every business fact (prices, sizes, inclusions, dates) comes from data and is marked
+  unconfirmed until the owner checks it. All copy lives in `lib/content/home.ts`.
+
+## 2. Information architecture
+
+Phase 1 is one landing page with in-page anchors, plus legal pages.
+
+| Route | Content |
+|---|---|
+| `/` | Landing page (§4) |
+| `/#stays`, `/#experience`, `/#a-day-here`, `/#how-to-book`, `/#questions`, `/#enquire` | Sections, used by header/footer nav |
+| `/legal`, `/legal/{privacy,terms,cookies,grievance}` | English notices |
+| `/hi/legal`, `/hi/legal/{…}` | Hindi notices |
+| `/api/legal`, `/api/legal/{slug}` | Notices as JSON (one source for a future app) |
+
+Phase 2 adds `/stays/[slug]` (detail), `/book` (request form), `/account`, `/admin` (PRD §6).
+
+## 3. Visual language
+
+### 3.1 Palette idea
+"Canvas & Geru": canvas-ivory paper, **terracotta geru** for actions (the red border of a
+Kalpvasi tent), **marigold** as the small accent, **night indigo** for the "day/night" band.
+Related to the Magh Mela site (warm ivory, editorial serif) but its own colour, so the two
+brands are never confused.
+
+### 3.2 Colour tokens (measured WCAG contrast)
+
+| Token | Light | Dark ("lantern night") | Use | Contrast (light / dark) |
+|---|---|---|---|---|
+| `paper` | `#FBF6EE` | `#14100D` | Page background | — |
+| `paper-raised` | `#FFFCF7` | `#1E1813` | Cards | — |
+| `sand` | `#F4E8D6` | `#2A2019` | Soft bands, notes | — |
+| `line` | `#E6D7C2` | `#3B2E24` | Borders | — |
+| `ink` | `#2A1A10` | `#F3E9DC` | Headings, text | 15.6 : 1 / 15.8 : 1 on paper |
+| `ink-muted` | `#5B4433` | `#BBA893` | Body | 8.4 / 8.2 on paper; 7.5 / 6.9 on sand |
+| `ink-subtle` | `#765F4E` | `#A5917D` | Captions | 5.6 / 6.3 on paper; 4.9 / 5.3 on sand |
+| `brand` | `#8C3A14` | `#A8481A` | Primary buttons | white on it 7.7 / 5.8 |
+| `brand-deep` | `#5C240F` | `#4A1D0C` | Footer, enquiry card, packing card | white 12.3 / 14.3; `brand-ink` 10.0 / 11.7 |
+| `brand-ink` | `#F6E6D2` | `#F6E6D2` | Text on brand-deep | see above |
+| `accent` | `#E0912F` | `#F0A043` | Decorative only (progress bar, dots, icons on dark bands) | not for text on paper |
+| `accent-icon` | `#B4621F` | `#EDA552` | Icons on paper | 4.2 / 9.1 (≥ 3 : 1 ✓) |
+| `accent-text` | `#97491A` | `#EFAD5E` | Eyebrows, taglines | 5.9 / 9.7 on paper; 5.3 / 8.2 on sand |
+| `night` | `#1D2836` | `#141C27` | "A day here" band, hero fallback | white 14.9 / 17.1 |
+
+Rule: bright `accent` is never text on paper. Text over photos always sits on a scrim.
+
+### 3.3 Dark mode
+Follows the device; the sun/moon button overrides it (`<html data-theme>`, stored in
+`localStorage` `ht_theme` only while it differs from the device). Use the `dark:` variant only.
+
+### 3.4 Typography
+Same pairing as the Magh Mela site: **Libre Caslon Text** (headings, 400/700) and **Mukta**
+(body/UI, 400/500/600). Devanagari: Tiro Devanagari Hindi (headings) + Mukta Devanagari, not
+preloaded, used only on Hindi pages. Fluid sizes with `clamp()`: display `2.5–4rem`,
+h2 `1.875–2.75rem`, card titles `1.375–1.5rem`, eyebrow `0.75rem / 0.25em / uppercase`, body
+`0.9375–1rem`. Hindi gets +line-height and no eyebrow tracking.
+
+### 3.5 Layout
+- Container `container-camp`: max 1320 px; padding 20 / 32 / 56 px.
+- Section rhythm 56 px mobile, 80 px desktop. Bands (stays, day, ways, footer) are full-bleed.
+- Radius: cards `rounded-xl` (12 px), buttons `rounded-lg` (8 px). **No pill buttons.** Icon-only
+  buttons and dots are circles.
+- Elevation: flat; image cards `shadow-[0_8px_24px_-14px_rgb(42_26_16/.35)]`.
+
+### 3.6 Imagery
+- Warm documentary photos: canvas, straw, durries, lanterns, mist, river at dawn.
+- **Listing photos must be real** before bookings; AI images are labelled "Illustrative image".
+- No identifiable real people without a signed release; no one photographed while bathing.
+- Every photo slot has a fixed aspect ratio (no CLS). Until a photo exists, the slot shows the
+  `canvas-motif` gradient (and its prompt ID in development). Prompts and sizes: [image-prompts.md](image-prompts.md).
+
+### 3.7 Icons (Hugeicons free, stroke rounded, 1.5 px)
+
+| Use | Icon |
+|---|---|
+| Tent / logo stand-in | `TentIcon` |
+| Simple living | `Leaf01Icon` |
+| Dawn / dusk | `SunriseIcon` / `SunsetIcon` |
+| Night, quiet | `Moon02Icon` |
+| Puja (tulsi, barley) | `Plant02Icon` |
+| Katha / kirtan | `MusicNote01Icon` |
+| Written confirmation | `CheckmarkBadge01Icon` |
+| Message / WhatsApp / call | `Message01Icon` / `WhatsappIcon` / `Call02Icon` |
+| Arrive | `HandPrayerIcon` |
+| Safety | `Shield01Icon` |
+| Fire rule | `Fire02Icon` |
+| Packing | `Backpack01Icon` |
+| Inclusions | `CheckmarkCircle02Icon` |
+| Capacity | `UserGroupIcon` |
+
+### 3.8 Logo
+No logo yet. A text wordmark + `TentIcon` tile stands in (`components/site/logo.tsx`). Concepts:
+image-prompts §6. Once chosen, run the brand-identity kit and swap in the generated files.
+
+## 4. Landing page — section by section
+
+| § | Section | Component | Notes |
+|---|---|---|---|
+| 4.1 | **Header** (64 px, sticky, blur) | `SiteHeader` | Logo · anchor nav (≥ 1024 px) · theme toggle · **Enquire** button · menu (`<dialog>`) on phones |
+| 4.2 | **Hero** | `Hero` | One photo (no carousel), art-directed 16:9 / 4:5, preloaded = LCP. Eyebrow "Magh Mela {year} · Prayagraj", H1 "Live the Mela the way Kalpvasis do", subtitle, two buttons (see tents / ask about a stay), location tag. Left scrim (desktop), bottom scrim (phone). Fallback: night-canvas gradient |
+| 4.3 | **Promise strip** | `PromiseStrip` | 4 items, 2 × 2 on phones, 4 columns ≥ 1024 px, hairline dividers |
+| 4.4 | **The experience** | `ExperienceSection` | Text (Kalpvas explained, "alongside", 3 checkmarks) + two offset photos (4:5 and 3:4) |
+| 4.5 | **Our tents & pandals** | `StaysSection` | Sand band. Intro + unconfirmed note. Groups "Tents" and "Pandals". Cards: 4:3 photo with kind chip, name, tagline, description, inclusions, price or "Price on request", availability, capacity, one action. Phones: swipe row (84 % cards); 2 cols ≥ 768; 3 cols ≥ 1280 |
+| 4.6 | **A day here** | `DaySection` | Night band. 5 moments (time, icon, title, text, decorative photo). Phones: vertical timeline with a line drawing down; ≥ 1024 px: 5 columns |
+| 4.7 | **How to book** | `BookingSection` | 4 numbered step cards + "Keep your money safe" callout (1930, cybercrime.gov.in) |
+| 4.8 | **Living by the Mela's ways** | `WaysSection` | 4 customs + "What to bring" card on `brand-deep` |
+| 4.9 | **Questions** | `FaqSection` | Native `<details>`, no JS |
+| 4.10 | **Footer** | `SiteFooter` | `brand-deep`. Logo, mission, "Your stay" + "Trust & privacy" columns, Hindi notices link, © + org name, **Cookie preferences**, independence disclaimer |
+| 4.11 | **Enquire** | `EnquireSection` | `brand-deep` card with lantern glow. WhatsApp + Call buttons, hours, privacy line. "Enquiries open soon" when numbers are unset |
+| 4.12 | **Closing banner** | `ClosingBanner` | Full-bleed dusk photo, scrim, "Come for the river. Stay for the rhythm.", CTA |
+| — | **Mobile enquiry bar** | `MobileEnquiryBar` | Fixed bottom bar < 1024 px: WhatsApp + Call, or "See our tents & pandals" |
+
+Page order: hero → promises → experience → stays → day → how to book → ways → FAQ → enquire →
+closing banner → footer. One `h1` (hero); every section has an `h2`.
+
+## 5. Components
+
+| Component | Kind |
+|---|---|
+| `ButtonLink` (`primary`, `secondary`, `inverse`, `ghost-inverse`; `sm`/`md`) | Server |
+| `Eyebrow`, `SplitWords`, `InlineText`, `Icon` | Server |
+| `Photo` + `IllustrativeTag` (slot → image or placeholder) | Server |
+| `ThemeToggle`, `MobileNav` | Client |
+| `ConsentProvider`, `CookieBanner`, `CookiePreferencesDialog`, `CookiePreferencesButton` | Client |
+| `LegalDocument`, `LegalIndex` | Server |
+
+Only the theme toggle, menu and consent UI ship JavaScript; everything else is server HTML.
+
+## 6. Responsive
+
+| Width | Changes |
+|---|---|
+| 320–639 | Menu dialog; hero 80svh with portrait crop; promises 2 × 2; stays swipe row; day timeline; bottom enquiry bar |
+| ≥ 640 | Wider stays cards (60 %) |
+| ≥ 768 | Stays 2 columns; booking steps 2 columns |
+| ≥ 1024 | Full header nav; promises 4 columns; experience/ways/FAQ side by side; day 5 columns; no bottom bar |
+| ≥ 1280 | Stays 3 columns; booking steps 4 columns |
+
+Works at 320 px with no page-level horizontal scroll (checked 2026-12-22).
+
+## 7. Motion (CSS only — `app/motion.css`, `ht-*` classes)
+
+Same rules as the Magh Mela site: only `transform`/`opacity`; everything inside
+`prefers-reduced-motion: no-preference` **and** `@supports (animation-timeline: view())`; the page
+is complete without it. Effects: hero load-in (once), hero depth (copy rises, photo drifts),
+scroll progress bar, section titles word by word, eyebrow rules drawing, card rise/tilt, icon
+hops, photos drifting inside frames, the day timeline line drawing, closing-banner parallax,
+lantern glow on the enquiry card. No JS animation library, no scroll hijacking.
+
+## 8. Accessibility (WCAG 2.2 AA)
+Contrast pairs from §3.2 only; landmarks; skip link; visible focus ring (`accent-icon`);
+44 px targets; icon-only buttons labelled; decorative images `alt=""`; `lang="hi"` on Hindi
+content; FAQ with native `<details>`; menu and cookie dialog on native `<dialog>`.
+
+## 9. Compliance in the design (DPDP)
+Cookie banner (only when an optional category exists — today none) with **Reject all = Accept
+all**; **Cookie preferences** in the footer on every page; legal pages in an editorial reading
+layout with version/date and a sticky table of contents; EN + HI. No trackers, embeds or
+third-party requests. Phase 2 forms: unticked consent checkbox, server-validated.
+
+## 10. Performance budget
+LCP ≤ 2.5 s (hero photo; text-only LCP today), INP ≤ 200 ms, CLS ≤ 0.1, initial JS ≤ 170 KB,
+first render ≤ ~1,000 DOM nodes; below-the-fold bands use `content-visibility: auto`
+(`defer-render`); `deviceSizes` capped at 1920 (widest master); AVIF/WebP via `next/image`.
+
+## 11. Content model
+
+| Entity | File | Fields |
+|---|---|---|
+| Season | `lib/content/season.ts` | year, start/end (official only), source, enquiriesOpen |
+| Stay | `lib/content/stays.ts` | slug, kind, name, tagline, description, includes, sleeps, pricePerNightPaise, availability, photo, confirmed |
+| Photo slot | `lib/content/photos.ts` | id (prompt ID), src, alt, illustrative |
+| Copy | `lib/content/home.ts` | every section's text |
+| Notices | `lib/legal/notices/*` | EN + HI, version, date, status |
+| Cookies | `lib/consent/cookie-registry.ts` | every storage key |
