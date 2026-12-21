@@ -33,12 +33,12 @@ MAP = {
     "HT-S03": ("Sunlit Ceremonial Tent with Marigold Garlands.png", 1000),
     "HT-S04": ("Serene Canvas Camp Sleeping Quarters.png", 1000),
     "HT-S05": ("Golden Festival Dining Tent.png", 1000),
-    # A day here
-    "HT-D01": ("Foggy Pilgrims by the River.png", 900),
-    "HT-D02": ("Golden Ritual at the Tulsi Shrine.png", 900),
-    "HT-D03": ("Warm Tent Gathering with Saffron Teacher.png", 900),
-    "HT-D04": ("Riverside Aarti at Dusk.png", 900),
-    "HT-D05": ("Moonlit Lantern Tent Camp.png", 900),
+    # A day here (full-bleed pinned story: keep the full 1254 px source)
+    "HT-D01": ("Foggy Pilgrims by the River.png", 1254),
+    "HT-D02": ("Golden Ritual at the Tulsi Shrine.png", 1254),
+    "HT-D03": ("Warm Tent Gathering with Saffron Teacher.png", 1254),
+    "HT-D04": ("Riverside Aarti at Dusk.png", 1254),
+    "HT-D05": ("Moonlit Lantern Tent Camp.png", 1254),
 }
 
 

@@ -93,6 +93,8 @@ export const day = {
   eyebrow: "A day here",
   title: "The Kalpvasi rhythm you'll live alongside",
   body: "There is no programme to follow. This is how the day moves around you in a Kalpvasi camp — join in as much or as little as you wish.",
+  /** Shown under the intro while the day photos are AI-made (they are decorative, so no per-photo tag). */
+  imageNote: "Illustrative images",
   moments: [
     {
       time: "Before dawn",

@@ -123,7 +123,7 @@ image-prompts §6. Once chosen, run the brand-identity kit and swap in the gener
 | 4.3 | **Promise strip** | `PromiseStrip` | 4 items, 2 × 2 on phones, 4 columns ≥ 1024 px, hairline dividers |
 | 4.4 | **The experience** | `ExperienceSection` | Text (Kalpvas explained, "alongside", 3 checkmarks) + two offset photos (4:5 and 3:4) |
 | 4.5 | **Our tents & pandals** | `StaysSection` | Sand band. Intro + unconfirmed note. Groups "Tents" and "Pandals". Cards: 4:3 photo with kind chip, name, tagline, description, inclusions, price or "Price on request", availability, capacity, one action. Phones: swipe row (84 % cards); 2 cols ≥ 768; 3 cols ≥ 1280 |
-| 4.6 | **A day here** | `DaySection` | Night band. 5 moments (time, icon, title, text, decorative photo). Phones: vertical timeline with a line drawing down; ≥ 1024 px: 5 columns |
+| 4.6 | **A day here** (pinned scroll story) | `DaySection` | Ported from the Magh Mela site's "A day at the Mela". Night band with eyebrow, H2, intro and an "Illustrative images" note, then a 460vh section whose stage sticks to the screen (`100dvh`, minus the enquiry bar below `lg`). Each of the 5 moments (before dawn → night) gets 20 % of the scroll: its full-bleed photo fades in over the previous one and settles from a 1.12 zoom, its caption ("01 / 05", icon, time, h3, text) rises in and out, and a marigold line fills along the bottom. **Without motion** (reduced motion / no scroll timelines) the same markup is a 1 / 2 / 3-column grid of 16:10 photo cards. Photos decorative (`alt=""`); text in `home.day` |
 | 4.7 | **How to book** | `BookingSection` | 4 numbered step cards + "Keep your money safe" callout (1930, cybercrime.gov.in) |
 | 4.8 | **Living by the Mela's ways** | `WaysSection` | 4 customs + "What to bring" card on `brand-deep` |
 | 4.9 | **Questions** | `FaqSection` | Native `<details>`, no JS |
@@ -166,8 +166,8 @@ Same rules as the Magh Mela site: only `transform`/`opacity`; everything inside
 `prefers-reduced-motion: no-preference` **and** `@supports (animation-timeline: view())`; the page
 is complete without it. Effects: hero load-in (once), hero depth (copy rises, photo drifts),
 scroll progress bar, section titles word by word, eyebrow rules drawing, card rise/tilt, icon
-hops, photos drifting inside frames, the day timeline line drawing, closing-banner parallax,
-lantern glow on the enquiry card. No JS animation library, no scroll hijacking.
+hops, photos drifting inside frames, the pinned "A day here" story (§4.6, the one pinned section
+on the page), closing-banner parallax, lantern glow on the enquiry card. No JS animation library, no scroll hijacking.
 
 ## 8. Accessibility (WCAG 2.2 AA)
 Contrast pairs from §3.2 only; landmarks; skip link; visible focus ring (`accent-icon`);

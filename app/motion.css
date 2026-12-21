@@ -53,8 +53,29 @@
   60% { opacity: 1; transform: translateY(-5px) scale(1.08); }
   100% { opacity: 1; transform: none; }
 }
-@keyframes ht-line {
-  from { transform: scaleY(0); }
+@keyframes ht-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes ht-day-zoom {
+  from { transform: scale(1.12); }
+  to { transform: none; }
+}
+@keyframes ht-cap-in-out {
+  0% { opacity: 0; transform: translateY(32px); }
+  18%, 82% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(-32px); }
+}
+@keyframes ht-cap-first {
+  0%, 82% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(-32px); }
+}
+@keyframes ht-cap-last {
+  0% { opacity: 0; transform: translateY(32px); }
+  18%, 100% { opacity: 1; transform: none; }
+}
+@keyframes ht-sun {
+  from { transform: translateX(-100%); }
   to { transform: none; }
 }
 @keyframes ht-glow {
@@ -68,6 +89,39 @@
 }
 .ht-word {
   display: inline-block;
+}
+
+/* "A day here": static layout = a grid of photo cards (no pinning, no motion). */
+.ht-day-list {
+  display: grid;
+  gap: 1.75rem;
+  list-style: none;
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding: 0 1.25rem 3.5rem;
+}
+@media (width >= 48rem) {
+  .ht-day-list { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-inline: 2rem; }
+}
+@media (width >= 80rem) {
+  .ht-day-list { grid-template-columns: repeat(3, minmax(0, 1fr)); padding-inline: 3.5rem; }
+}
+.ht-day-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 0.75rem;
+}
+.ht-day-zoom {
+  position: absolute;
+  inset: 0;
+}
+.ht-day-cap {
+  margin-top: 1rem;
+}
+.ht-day-track {
+  display: none;
 }
 
 /* ───────────── Motion (only where welcome and supported) ───────────── */
@@ -150,12 +204,122 @@
       animation: ht-banner-img linear both;
       animation-timeline: view();
     }
-    /* Day timeline: the vertical line draws down as you read. */
-    .ht-line {
-      transform-origin: 50% 0;
-      animation: ht-line linear both;
-      animation-timeline: view();
-      animation-range: entry 30% cover 70%;
+
+    /* ── "A day here": pinned scroll story (same as the Magh Mela site's "A day at the Mela") ──
+       The pin is 460vh tall; the stage sticks for 360vh (= `contain` 0–100%), 20% per moment. */
+    .ht-day-pin {
+      view-timeline-name: --ht-day;
+      height: 460vh;
+    }
+    .ht-day-stage {
+      position: sticky;
+      top: 0;
+      height: 100dvh;
+      overflow: hidden;
+    }
+    /* Below lg the fixed enquiry bar (mobile-enquiry-bar.tsx) would cover the captions and sun line. */
+    @media (width < 64rem) {
+      .ht-day-stage {
+        height: calc(100dvh - 4.5rem - env(safe-area-inset-bottom));
+      }
+    }
+    .ht-day-list {
+      position: absolute;
+      inset: 0;
+      display: block;
+      max-width: none;
+      margin: 0;
+      padding: 0;
+    }
+    .ht-day-moment {
+      position: absolute;
+      inset: 0;
+    }
+    .ht-day-media {
+      position: absolute;
+      inset: 0;
+      aspect-ratio: auto;
+      border-radius: 0;
+    }
+    .ht-day-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgb(20 12 6 / 0.88) 0%, rgb(20 12 6 / 0.45) 38%, rgb(20 12 6 / 0) 65%);
+    }
+    .ht-day-cap {
+      position: absolute;
+      inset-inline: 0;
+      bottom: 4.75rem;
+      z-index: 1;
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding-inline: 1.25rem;
+    }
+    @media (width >= 48rem) {
+      .ht-day-cap { padding-inline: 2rem; bottom: 5.5rem; }
+    }
+    @media (width >= 80rem) {
+      .ht-day-cap { padding-inline: 3.5rem; }
+    }
+    .ht-day-media,
+    .ht-day-zoom,
+    .ht-day-cap,
+    .ht-day-sun {
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --ht-day;
+    }
+    /* Each photo fades in over the previous one (which stays underneath: no dip to black). */
+    .ht-day-media {
+      animation-name: ht-fade-in;
+      animation-range: contain calc(var(--n) * 20% - 4%) contain calc(var(--n) * 20% + 2%);
+    }
+    .ht-day-moment:first-child .ht-day-media {
+      animation-name: none;
+    }
+    /* …and settles from a slight zoom while it is the current moment. */
+    .ht-day-zoom {
+      animation-name: ht-day-zoom;
+      animation-range: contain calc(var(--n) * 20% - 4%) contain calc(var(--n) * 20% + 20%);
+    }
+    .ht-day-cap {
+      animation-name: ht-cap-in-out;
+      animation-range: contain calc(var(--n) * 20%) contain calc(var(--n) * 20% + 20%);
+    }
+    .ht-day-moment:first-child .ht-day-cap {
+      animation-name: ht-cap-first;
+      animation-range: contain 0% contain 20%;
+    }
+    .ht-day-moment:last-child .ht-day-cap {
+      animation-name: ht-cap-last;
+      animation-range: contain 80% contain 100%;
+    }
+    /* A marigold line travels along the bottom from dawn to night. */
+    .ht-day-track {
+      display: block;
+      position: absolute;
+      inset-inline: 1.25rem;
+      bottom: 2.25rem;
+      z-index: 1;
+      height: 2px;
+      border-radius: 2px;
+      background: rgb(255 255 255 / 0.25);
+      overflow: hidden;
+    }
+    @media (width >= 48rem) {
+      .ht-day-track { inset-inline: 2rem; bottom: 2.75rem; }
+    }
+    @media (width >= 80rem) {
+      .ht-day-track { inset-inline: max(3.5rem, calc((100vw - 1320px) / 2 + 3.5rem)); }
+    }
+    .ht-day-sun {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, var(--accent));
+      animation-name: ht-sun;
+      animation-range: contain 0% contain 100%;
     }
 
     /* Inside horizontal scrollers the block timeline never moves: keep those visible. */

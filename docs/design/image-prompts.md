@@ -64,7 +64,7 @@ Updated 2026-12-22.
 | L03 | 3:4 | 900×1200 | 700 |
 | L04 | 21:9 | 2520×1080 | 1672 |
 | S01–S05 | 4:3 | 1600×1200 | 1000 |
-| D01–D05 | 1:1 | 1200×1200 | 900 |
+| D01–D05 | 1:1 | 1200×1200 (bigger is better: shown full-screen) | 1254 (full source) |
 
 ## 3. Landing page
 
@@ -147,8 +147,10 @@ A covered canvas pandal at the Magh Mela prepared for a bhandara: long parallel 
 
 ## 5. "A day here" — five moments
 
-Shown square-ish on phones and portrait on desktop, so keep the subject in the **centre**.
-Decorative on the page (the caption describes them), but still no identifiable real people.
+Shown **full-screen** in the pinned scroll story (portrait on phones, landscape on desktop, cropped
+from the centre), with the caption over the bottom third — so keep the subject in the **centre**
+and the bottom calm. Next time, generate them at 16:9 2560×1440 (desktop) for sharper full-screen
+pictures. Decorative on the page (the caption describes them), but still no identifiable real people.
 
 #### HT-D01 · Before dawn — the first dip
 File: `assets/images/HT-D01.png`

@@ -2,6 +2,25 @@
 
 Newest first. Never rewrite old entries.
 
+## 2026-12-22 — "A day here" is now a pinned scroll story (like "A day at the Mela")
+
+**What**
+- Ported the Magh Mela site's "A day at the Mela" to `components/home/day-section.tsx` + `ht-day-*`
+  rules in `app/motion.css`: a 460vh section with a sticky full-screen stage; five moments
+  cross-fade with a settle-zoom, captions ("01 / 05", icon, time, title, text) rise in and out,
+  a marigold line fills from dawn to night. CSS only, no JavaScript.
+- Static fallback (reduced motion / no `animation-timeline`): 1/2/3-column card grid.
+- Stage height leaves room for the phone enquiry bar. "Illustrative images" note under the intro.
+- Day photo masters raised 900 → 1254 px (full source) for full-screen use (0.96 MB for five).
+- Removed the unused `ht-line` timeline effect.
+
+**Verified**
+- `pnpm typecheck` ✔ · `pnpm lint` ✔ · `pnpm check` 22/22 ✔ · `pnpm build` ✔.
+- Headless Chrome via DevTools protocol, motion on: pinned stage at 5 %, 50 %, 95 % (1440 px) and
+  30 % (390 px) shows moments 01, 03, 05 and 02 with captions and progress line; reduced-motion
+  screenshot shows the card grid.
+- Not verified: Safari/Firefox (they get the grid), real phones.
+
 ## 2026-12-22 — Generated images wired into the landing page
 
 **What**
