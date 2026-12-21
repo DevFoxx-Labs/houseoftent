@@ -7,9 +7,12 @@ and the size are all inside it. Copy one block, paste it, generate. Nothing to a
 
 Updated 2026-12-22.
 
-> **Status 2026-12-22:** all 27 images generated (AI). The 15 page slots are wired
-> (`scripts/images/optimise-photos.py` MAP), the G01 background is the site's Open Graph image
-> (`app/opengraph-image.jpg`, no text overlay yet). Not generated: **B02** (tent-door logo concept;
+> **Status 2026-12-22:** all 27 images generated (AI). The page slots are wired
+> (`scripts/images/optimise-photos.py` MAP). The **hero carousel** uses L01/L01m (slide 1),
+> G02 (slide 2), G01 + G03 phone crop (slide 3), L04 + D05 phone crop (slide 4); the closing
+> banner uses W02. G01 is also the Open Graph image (`app/opengraph-image.jpg`, no text overlay yet).
+> G01/G02/G03 were made as sharing backgrounds, so for sharper hero slides regenerate them as
+> 16:9 2560×1440 (desktop) + 4:5 1080×1350 (phone) without the "empty area for text" instruction. Not generated: **B02** (tent-door logo concept;
 > a second tent-and-sun variant came back instead) and **P01** (camp gate banner). Every image is
 > AI-made, so all slots stay `illustrative: true` — **S01–S05 still need real photos before bookings.**
 

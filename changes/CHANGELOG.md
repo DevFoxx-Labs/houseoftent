@@ -2,6 +2,27 @@
 
 Newest first. Never rewrite old entries.
 
+## 2026-12-22 — Hero redesigned as a modern carousel
+
+**What**
+- `components/home/hero-carousel.tsx` (client) behind the server-rendered copy in `hero.tsx`:
+  4 full-bleed slides (`hero.slides`), 1 s cross-fade + 9 s settle-zoom, labelled tabs with
+  progress bars (CSS `ht-fill`, in step with the JS timer, which resumes with the time left after
+  a pause), glass pause/prev/next buttons, desktop "Up next" card with the next photo, phone
+  swipe, ← → keys, live region for manual changes.
+- Autoplay off with reduced motion, paused while pointer/focus is on the controls; pause button (WCAG 2.2.2).
+- LCP unchanged: slide 1 server-rendered and preloaded per media query; slides 2–4 after `load`.
+- Phone hero height = screen − header − enquiry bar, so the controls are never covered.
+- New masters: HT-G01 (slide 3), HT-G02 (slide 2), HT-G03 (slide 3 phone), HT-W02 (closing
+  banner, which no longer repeats the slide-4 photo). All AI → "Illustrative image" shown in the hero caption.
+
+**Verified**
+- `pnpm typecheck` ✔ · `pnpm lint` ✔ · `pnpm check` 22/22 ✔ · `pnpm build` ✔.
+- Headless Chrome (DevTools protocol, motion on) at 1440 and 390 px: slide 1 at 3.5 s, autoplay
+  moved to slide 2 by 8.5 s, clicking tab 3 showed slide 3; slide 1 `fetchpriority="high"`; no
+  horizontal overflow at 390 and 320 px. Screenshots checked.
+- Not verified: real touch swipe on a phone, Safari, Lighthouse LCP.
+
 ## 2026-12-22 — "A day here" is now a pinned scroll story (like "A day at the Mela")
 
 **What**

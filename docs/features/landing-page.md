@@ -20,6 +20,12 @@ Sections in order (spec: [DESIGN.md §4](../design/DESIGN.md)): header · hero �
 experience · tents & pandals · a day here · how to book (+ keep your money safe) · living by the
 Mela's ways (+ what to bring) · questions · enquire · closing banner · footer · phone bottom bar.
 
+**Hero** is a 4-photo carousel behind the headline: photos change every 7 seconds with a fade and
+a slow zoom; labelled tabs at the bottom show which photo is on and fill up as it plays; an
+"Up next" card (desktop) shows the next one. Visitors can tap a tab, swipe (phones), use the
+arrow keys or press pause. With reduced motion it doesn't play by itself. Slides and their
+labels: `hero.slides` in `lib/content/home.ts`.
+
 **"A day here"** is a pinned scroll story (like "A day at the Mela" on the Magh Mela site): while
 you scroll, the screen holds still and the five moments from before dawn to night replace each
 other full-screen, with a marigold line filling along the bottom. With reduced motion, or in
@@ -51,6 +57,7 @@ None by the website. Theme choice stays on the device (`ht_theme`). Enquiries ha
 - [ ] 1440 px: header nav anchors scroll to each section (not hidden under the sticky header).
 - [ ] Light and dark (sun/moon button); reload keeps the choice.
 - [ ] With `ENQUIRY_*` unset: "Enquiries open soon", no dead buttons. With them set: WhatsApp opens with the tent named.
+- [ ] Hero: photos change every 7 s and the tab bar fills in step; hovering the controls pauses; pause button stops it; tabs, arrows, ← → keys and swipe change photos; on a phone the bars sit above the bottom bar.
 - [ ] Reduced motion on: nothing animates, nothing hidden; "A day here" is a card grid.
 - [ ] Chrome, motion on: "A day here" pins; 5 moments change while scrolling; captions never sit under the phone bottom bar.
 - [ ] Footer: legal links, Hindi notices, Cookie preferences opens the dialog.

@@ -50,8 +50,27 @@ export const hero = {
   primary: { label: "See our tents & pandals", href: `#${SECTION_IDS.stays}` },
   secondary: { label: "Ask about a stay", href: `#${SECTION_IDS.enquire}` },
   location: "Magh Mela area, Prayagraj",
-  photoWide: "heroWide" as PhotoKey,
-  photoPhone: "heroPhone" as PhotoKey,
+  /**
+   * Carousel slides (DESIGN.md §4.2). Slide 1 is the LCP image (preloaded). `phone` = a portrait
+   * crop for < 768 px; without it the wide photo is cropped from the centre.
+   */
+  slides: [
+    { photo: "heroWide", phone: "heroPhone", label: "Dawn in the camp" },
+    { photo: "heroView", label: "The view from your tent" },
+    { photo: "heroRiver", phone: "heroRiverPhone", label: "Tents by the river" },
+    { photo: "heroDusk", phone: "dayNight", label: "Lanterns at dusk" },
+  ] satisfies { photo: PhotoKey; phone?: PhotoKey; label: string }[],
+  carousel: {
+    label: "Photos of our camp",
+    choose: "Choose a photo",
+    slideOf: "Photo {n} of {total}",
+    previous: "Previous photo",
+    next: "Next photo",
+    pause: "Pause slideshow",
+    play: "Play slideshow",
+    upNext: "Up next",
+    illustrative: "Illustrative image",
+  },
 };
 
 export const promises: { icon: Icon; title: string; body: string }[] = [
@@ -241,8 +260,7 @@ export const footer = {
 
 /** Used by the image-prompt check: every slot referenced on the page exists. */
 export const referencedPhotos: PhotoKey[] = [
-  hero.photoWide,
-  hero.photoPhone,
+  ...hero.slides.flatMap((s) => ("phone" in s && s.phone ? [s.photo, s.phone] : [s.photo])),
   ...experience.photos,
   ...day.moments.map((m) => m.photo),
   closing.photo,

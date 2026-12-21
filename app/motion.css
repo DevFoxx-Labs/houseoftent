@@ -83,7 +83,34 @@
   50% { opacity: 0.9; transform: scale(1.06); }
 }
 
+@keyframes ht-fill {
+  from { transform: scaleX(0); }
+  to { transform: none; }
+}
+@keyframes ht-kenburns {
+  from { transform: scale(1.08); }
+  to { transform: scale(1); }
+}
+
 /* ───────────── Static base (always) ───────────── */
+
+/* Hero carousel progress bars: done = full, upcoming = empty, active fills over the interval
+   (duration + play state set inline by hero-carousel.tsx). Functional, so outside the motion guard. */
+.ht-fill {
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+[dir="rtl"] .ht-fill {
+  transform-origin: 100% 50%;
+}
+.ht-fill[data-state="done"] {
+  transform: none;
+}
+.ht-fill[data-state="active"] {
+  animation-name: ht-fill;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}
 .ht-progress {
   display: none;
 }
@@ -130,6 +157,14 @@
   .ht-load {
     animation: ht-load 0.8s var(--ease-camp, ease-out) both;
     animation-delay: calc(var(--i, 0) * 110ms);
+  }
+
+  /* Hero carousel: the current photo settles from a slight zoom; stops with the pause button. */
+  .ht-slide[data-active="true"] .ht-kb {
+    animation: ht-kenburns 9s ease-out both;
+  }
+  [data-playing="false"] .ht-slide .ht-kb {
+    animation-play-state: paused;
   }
 
   /* Lantern glow behind the closing title. */

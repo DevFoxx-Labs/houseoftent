@@ -119,7 +119,7 @@ image-prompts §6. Once chosen, run the brand-identity kit and swap in the gener
 | § | Section | Component | Notes |
 |---|---|---|---|
 | 4.1 | **Header** (64 px, sticky, blur) | `SiteHeader` | Logo · anchor nav (≥ 1024 px) · theme toggle · **Enquire** button · menu (`<dialog>`) on phones |
-| 4.2 | **Hero** | `Hero` | One photo (no carousel), art-directed 16:9 / 4:5, preloaded = LCP. Eyebrow "Magh Mela {year} · Prayagraj", H1 "Live the Mela the way Kalpvasis do", subtitle, two buttons (see tents / ask about a stay), location tag. Left scrim (desktop), bottom scrim (phone). Fallback: night-canvas gradient |
+| 4.2 | **Hero carousel** (redesigned 2026-12-22) | `Hero` (server copy) + `HeroCarousel` (client) | Full-bleed photo carousel behind fixed copy (eyebrow, H1 "Live the Mela the way Kalpvasis do", subtitle, two buttons). **4 slides** from `hero.slides` (Dawn in the camp · The view from your tent · Tents by the river · Lanterns at dusk), each optionally art-directed with a portrait phone crop. Slide 1 server-rendered + preloaded per media query = LCP; slides 2–4 render after `load`. Cross-fade 1 s + slow 9 s settle-zoom (8 % → 0). **Controls:** a row of labelled tabs ("01 Dawn in the camp") with a 3 px bar each — done = full, current fills over 7 s, upcoming empty; glass pause / previous / next buttons; on desktop a glass **"Up next"** card with the next photo's thumbnail. Phones: bars without labels + the current label above them, swipe left/right, pause button (arrows hidden < 640 px). Keyboard ← →. Autoplay 7 s, pauses while the pointer is over the controls or focus is inside, off with reduced motion; the timer resumes with the time left so it stays in step with the bar. Phone height = one screen minus header and enquiry bar, so controls are never covered. Scrims: left + bottom (desktop), bottom (phone). Fallback with no photos: night-canvas gradient |
 | 4.3 | **Promise strip** | `PromiseStrip` | 4 items, 2 × 2 on phones, 4 columns ≥ 1024 px, hairline dividers |
 | 4.4 | **The experience** | `ExperienceSection` | Text (Kalpvas explained, "alongside", 3 checkmarks) + two offset photos (4:5 and 3:4) |
 | 4.5 | **Our tents & pandals** | `StaysSection` | Sand band. Intro + unconfirmed note. Groups "Tents" and "Pandals". Cards: 4:3 photo with kind chip, name, tagline, description, inclusions, price or "Price on request", availability, capacity, one action. Phones: swipe row (84 % cards); 2 cols ≥ 768; 3 cols ≥ 1280 |
@@ -146,7 +146,7 @@ closing banner → footer. One `h1` (hero); every section has an `h2`.
 | `ConsentProvider`, `CookieBanner`, `CookiePreferencesDialog`, `CookiePreferencesButton` | Client |
 | `LegalDocument`, `LegalIndex` | Server |
 
-Only the theme toggle, menu and consent UI ship JavaScript; everything else is server HTML.
+Only the hero carousel, theme toggle, menu and consent UI ship JavaScript; everything else is server HTML.
 
 ## 6. Responsive
 

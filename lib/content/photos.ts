@@ -26,6 +26,10 @@ import D02 from "../../assets/photos/HT-D02.webp";
 import D03 from "../../assets/photos/HT-D03.webp";
 import D04 from "../../assets/photos/HT-D04.webp";
 import D05 from "../../assets/photos/HT-D05.webp";
+import G01 from "../../assets/photos/HT-G01.webp";
+import G02 from "../../assets/photos/HT-G02.webp";
+import G03 from "../../assets/photos/HT-G03.webp";
+import W02 from "../../assets/photos/HT-W02.webp";
 
 export type PhotoSlot = {
   id: string;
@@ -55,7 +59,12 @@ export const photos = {
     L02,
   ),
   experienceRiver: slot("HT-L03", "Two pilgrims standing in the river at dawn, offering water to the rising sun.", L03),
-  closing: slot("HT-L04", "", L04),
+  // Hero carousel slides 2–4 (slide 1 = heroWide / heroPhone).
+  heroView: slot("HT-G02", "The open door of a canvas tent framing the misty river at sunrise, a lantern hanging above.", G02),
+  heroRiver: slot("HT-G01", "A row of white canvas tents with saffron flags along the river at sunrise.", G01),
+  heroRiverPhone: slot("HT-G03", "Canvas tents with saffron flags and a lantern beside a tulsi pot at golden hour.", G03),
+  heroDusk: slot("HT-L04", "A tent camp glowing with lanterns along the river at dusk, flags against an orange sky.", L04),
+  closing: slot("HT-W02", "", W02),
   dayDawn: slot("HT-D01", "Pilgrims in shawls walking to the river with lamps in the pre-dawn fog.", D01),
   dayMorning: slot("HT-D02", "A woman watering a tulsi plant beside sprouting barley outside a tent.", D02),
   dayMidday: slot("HT-D03", "Listeners seated on durries inside a pandal during a katha.", D03),

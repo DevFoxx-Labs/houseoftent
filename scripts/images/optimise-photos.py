@@ -27,6 +27,11 @@ MAP = {
     "HT-L02": ("Serene Riverside Tent Interior.png", 900),
     "HT-L03": ("Golden River Sunrise Ritual.png", 700),
     "HT-L04": ("Twilight Pilgrimage Camp by the River.png", 1672),
+    # Hero carousel slides 2–3 (the sharing-graphic photos, used without text) + closing banner
+    "HT-G01": ("Golden Dawn Tent Camp.png", 1672),
+    "HT-G02": ("Lantern Framed River Sunrise.png", 1254),
+    "HT-G03": ("Golden-Hour Tent Encampment.png", 941),
+    "HT-W02": ("Golden Sunrise Desert Tent Camp.png", 1254),
     # Tents & pandals listing (AI placeholders — real photos before bookings, gap G-01)
     "HT-S01": ("Golden Riverside Tent Camp.png", 1000),
     "HT-S02": ("Warm Golden Light in a Traditional Canvas Tent.png", 1000),
