@@ -31,6 +31,11 @@ you scroll, the screen holds still and the five moments from before dawn to nigh
 other full-screen, with a marigold line filling along the bottom. With reduced motion, or in
 browsers without scroll-driven animations (older Safari/Firefox), it is a simple grid of photo cards.
 
+**River flow** is a living picture of the Triveni Sangam at night between "A day here" and "How
+to book": ripples moving with the current, diyas drifting across, moonlight shimmering, camp
+lights twinkling on the far bank. It is drawn with CSS only (no image download). It has a pause
+button, stops while you are not looking at it, and is a still picture with reduced motion.
+
 ## Where things live
 | What | File |
 |---|---|
@@ -58,6 +63,7 @@ None by the website. Theme choice stays on the device (`ht_theme`). Enquiries ha
 - [ ] Light and dark (sun/moon button); reload keeps the choice.
 - [ ] With `ENQUIRY_*` unset: "Enquiries open soon", no dead buttons. With them set: WhatsApp opens with the tent named.
 - [ ] Hero: photos change every 7 s and the tab bar fills in step; hovering the controls pauses; pause button stops it; tabs, arrows, ← → keys and swipe change photos; on a phone the bars sit above the bottom bar.
+- [ ] River: water and diyas move; pause button stops everything and play restarts it; scroll away and back (it pauses off screen); on a phone the caption stays in the sky.
 - [ ] Reduced motion on: nothing animates, nothing hidden; "A day here" is a card grid.
 - [ ] Chrome, motion on: "A day here" pins; 5 moments change while scrolling; captions never sit under the phone bottom bar.
 - [ ] Footer: legal links, Hindi notices, Cookie preferences opens the dialog.

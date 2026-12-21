@@ -4,6 +4,8 @@ import { PromiseStrip } from "@/components/home/promise-strip";
 import { ExperienceSection } from "@/components/home/experience-section";
 import { StaysSection } from "@/components/home/stays-section";
 import { WordRibbon } from "@/components/home/word-ribbon";
+import { RiverFlow } from "@/components/home/river-flow";
+import { river } from "@/lib/content/home";
 import { DaySection } from "@/components/home/day-section";
 import { BookingSection } from "@/components/home/booking-section";
 import { WaysSection } from "@/components/home/ways-section";
@@ -34,6 +36,7 @@ export default function HomePage() {
       <WordRibbon />
       <StaysSection />
       <DaySection />
+      <RiverFlow eyebrow={river.eyebrow} line={river.line} strings={river} />
       <BookingSection />
       <WaysSection />
       <FaqSection />

@@ -1,0 +1,343 @@
+/*
+ * River flow — the Triveni Sangam at night (components/home/river-flow.tsx, DESIGN.md §4.6a).
+ *
+ * Pure CSS scene, gradients only (no images, no SVG). Rules as in motion.css:
+ * - Only `transform` and `opacity` animate (compositor-only, no paint per frame).
+ * - Wave layers loop seamlessly: each is one tile wider than the band and moves exactly one tile.
+ * - Depth: far layers have small tiles and move slowly; near layers are bigger and faster.
+ * - All motion is inside `prefers-reduced-motion: no-preference`; without it the river is a still
+ *   picture. It is a time-based loop, so the component has a pause button (WCAG 2.2.2) and also
+ *   pauses while off screen (`data-visible`).
+ * - The scene keeps its night colours in both themes; only the shore fades into `--paper`.
+ */
+
+.ht-river {
+  --horizon: 46%;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  contain: paint;
+  height: clamp(21rem, 40vw, 31rem);
+  background: var(--night);
+}
+
+/* ── Sky ── */
+.ht-river-sky {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--horizon);
+  background: linear-gradient(to bottom, var(--night) 0%, #262a3b 55%, #4d3532 88%, #6a4334 100%);
+}
+.ht-river-moon {
+  position: absolute;
+  top: 26%;
+  right: 12%;
+  width: 26px;
+  height: 26px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 38% 38%, #fff8e2, #f4dca6 58%, #e2bf7e);
+  box-shadow: 0 0 28px 8px rgb(255 228 170 / 0.28), 0 0 90px 30px rgb(255 210 140 / 0.12);
+}
+
+/* ── Far bank: tents in silhouette + camp lights ── */
+.ht-river-bank {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(var(--horizon) - 13px);
+  height: 14px;
+  background:
+    conic-gradient(from 135deg at 50% 0, #0e131b 90deg, transparent 0) 0 0 / 22px 10px repeat-x,
+    conic-gradient(from 135deg at 50% 0, #121822 90deg, transparent 0) 11px 3px / 34px 7px repeat-x,
+    linear-gradient(#0e131b, #0e131b) 0 100% / 100% 4px no-repeat;
+}
+.ht-river-lights {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(var(--horizon) - 7px);
+  height: 6px;
+  background:
+    radial-gradient(circle, rgb(255 205 120) 0 1px, rgb(255 170 80 / 0.4) 1.8px, transparent 3.5px) 0 50% / 37px 6px repeat-x,
+    radial-gradient(circle, rgb(255 225 160) 0 0.8px, rgb(255 180 90 / 0.35) 1.5px, transparent 3px) 19px 50% / 53px 6px repeat-x;
+}
+.ht-river-lights.is-b {
+  background:
+    radial-gradient(circle, rgb(255 205 120) 0 1px, rgb(255 170 80 / 0.4) 1.8px, transparent 3.5px) 9px 50% / 41px 6px repeat-x,
+    radial-gradient(circle, rgb(255 225 160) 0 0.8px, rgb(255 180 90 / 0.35) 1.5px, transparent 3px) 30px 50% / 61px 6px repeat-x;
+  opacity: 0.5;
+}
+.ht-river-mist {
+  position: absolute;
+  top: calc(var(--horizon) - 8%);
+  left: -30%;
+  width: 160%;
+  height: 22%;
+  background:
+    radial-gradient(ellipse 30% 50% at 30% 50%, rgb(255 240 225 / 0.1), transparent),
+    radial-gradient(ellipse 25% 45% at 72% 40%, rgb(255 240 225 / 0.08), transparent);
+}
+
+/* ── Water: Yamuna (deeper blue-green) meets Ganga (paler) ── */
+.ht-river-water {
+  position: absolute;
+  inset: var(--horizon) 0 0;
+  background:
+    linear-gradient(to bottom, rgb(255 160 90 / 0.22), transparent 28%),
+    linear-gradient(100deg, #12313b 0%, #1a434c 38%, #3f5459 54%, #5d625e 72%, #6c6a62 100%);
+}
+/* The meeting line of the two rivers: a soft, slightly lighter seam. */
+.ht-river-seam {
+  position: absolute;
+  inset: var(--horizon) 0 0;
+  background: linear-gradient(100deg, transparent 44%, rgb(200 215 210 / 0.12) 49%, rgb(255 255 255 / 0.05) 51%, transparent 56%);
+}
+
+/* Everything that floats or ripples lives on the water surface: from the horizon to the bottom. */
+.ht-river-surface {
+  position: absolute;
+  inset: var(--horizon) 0 0;
+}
+
+/* Ripple / trough / streak layers (set --tile, --h, --a, --top, --bottom, --speed per layer;
+   top/bottom are % of the water surface). */
+.ht-wave {
+  position: absolute;
+  left: 0;
+  top: var(--top);
+  bottom: var(--bottom);
+  width: calc(100% + var(--tile));
+  transform: translateX(calc(-1 * var(--tile)));
+  -webkit-mask: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent);
+  mask: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent);
+  will-change: transform;
+}
+.ht-wave.is-crest {
+  background:
+    radial-gradient(ellipse closest-side, rgb(255 246 230 / var(--a)), transparent 70%) 0 0 / var(--tile) var(--h),
+    radial-gradient(ellipse closest-side, rgb(255 246 230 / calc(var(--a) * 0.6)), transparent 70%)
+      calc(var(--tile) / 2) calc(var(--h) / 2) / var(--tile) var(--h);
+}
+.ht-wave.is-trough {
+  background:
+    radial-gradient(ellipse closest-side, rgb(0 10 20 / var(--a)), transparent 75%) calc(var(--tile) / 4) 0 / var(--tile) var(--h),
+    radial-gradient(ellipse closest-side, rgb(0 10 20 / calc(var(--a) * 0.7)), transparent 75%)
+      calc(var(--tile) * 0.75) calc(var(--h) / 2) / var(--tile) var(--h);
+}
+.ht-wave.is-streak {
+  background:
+    radial-gradient(var(--len, 70px) 0.9px at 25% 30%, rgb(255 255 255 / var(--a)), transparent) 0 0 / var(--tile) var(--h),
+    radial-gradient(calc(var(--len, 70px) * 0.6) 0.7px at 70% 75%, rgb(255 255 255 / calc(var(--a) * 0.7)), transparent) 0 0 / var(--tile) var(--h);
+}
+
+/* Moonlight on the water: broken horizontal dashes in a column under the moon. */
+.ht-river-glitter {
+  position: absolute;
+  top: var(--horizon);
+  bottom: 12%;
+  right: calc(12% - 32px);
+  width: 90px;
+  background: repeating-linear-gradient(to bottom, rgb(255 232 180 / 0.75) 0 1.5px, transparent 1.5px 6px);
+  -webkit-mask:
+    radial-gradient(ellipse 50% 100% at 50% 0, #000 15%, transparent 75%),
+    repeating-linear-gradient(90deg, #000 0 13px, transparent 13px 21px);
+  -webkit-mask-composite: source-in;
+  mask:
+    radial-gradient(ellipse 50% 100% at 50% 0, #000 15%, transparent 75%),
+    repeating-linear-gradient(90deg, #000 0 13px, transparent 13px 21px);
+  mask-composite: intersect;
+}
+.ht-river-glitter.is-b {
+  -webkit-mask:
+    radial-gradient(ellipse 50% 100% at 50% 0, #000 15%, transparent 75%),
+    repeating-linear-gradient(90deg, transparent 0 7px, #000 7px 18px, transparent 18px 24px);
+  -webkit-mask-composite: source-in;
+  mask:
+    radial-gradient(ellipse 50% 100% at 50% 0, #000 15%, transparent 75%),
+    repeating-linear-gradient(90deg, transparent 0 7px, #000 7px 18px, transparent 18px 24px);
+  mask-composite: intersect;
+  opacity: 0.4;
+}
+
+/* ── Floating diyas (leaf-bowl lamps) ── */
+.ht-diya {
+  position: absolute;
+  left: 0;
+  top: var(--y);
+  /* Still position without motion; the drift animation replaces it. */
+  transform: translateX(var(--x));
+}
+.ht-diya-scale {
+  transform: scale(var(--s));
+  transform-origin: 50% 100%;
+}
+.ht-diya-bob {
+  position: relative;
+  width: 28px;
+  height: 22px;
+}
+.ht-diya-glow {
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  width: 70px;
+  height: 70px;
+  margin-left: -35px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgb(255 180 80 / 0.5), rgb(255 140 50 / 0.12) 40%, transparent 68%);
+}
+.ht-diya-flame {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  width: 7px;
+  height: 13px;
+  margin-left: -3.5px;
+  border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+  background: radial-gradient(circle at 50% 72%, #fffbe6 0, #ffd264 38%, #ff8a1f 78%, #e2560a);
+  transform-origin: 50% 100%;
+}
+.ht-diya-bowl {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 28px;
+  height: 9px;
+  border-radius: 0 0 14px 14px / 0 0 9px 9px;
+  background: linear-gradient(#8a6a34, #4b3417);
+}
+/* Marigold petals on the rim. */
+.ht-diya-bowl::before {
+  content: "";
+  position: absolute;
+  left: 1px;
+  right: 1px;
+  top: -3px;
+  height: 5px;
+  background: radial-gradient(circle, #ffb02e 0 1.6px, #e8730c 2.2px, transparent 2.6px) 0 0 / 5px 5px repeat-x;
+}
+/* Flame light on the water below. */
+.ht-diya-reflect {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 14px;
+  height: 34px;
+  margin-left: -7px;
+  background: radial-gradient(ellipse closest-side, rgb(255 170 70 / 0.45), transparent);
+}
+
+/* ── Shore: lapping foam, then sand fading into the next section ── */
+.ht-river-foam {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 15%;
+  height: 8px;
+  background:
+    radial-gradient(ellipse closest-side, rgb(255 250 240 / 0.55), transparent) 0 0 / 46px 8px repeat-x,
+    radial-gradient(ellipse closest-side, rgb(255 250 240 / 0.35), transparent) 23px 2px / 71px 6px repeat-x;
+}
+.ht-river-shore {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 22%;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    color-mix(in oklab, #b89567 45%, transparent) 30%,
+    color-mix(in oklab, var(--paper) 80%, #b89567) 70%,
+    var(--paper) 100%
+  );
+}
+
+/* Phones: the caption wraps to 3–4 lines, so more sky and a taller band; moon to the free corner.
+   (After the base rules so it wins.) */
+@media (width < 40rem) {
+  .ht-river {
+    --horizon: 52%;
+    height: 25rem;
+  }
+  .ht-river-moon {
+    top: 10%;
+    right: 6%;
+  }
+  .ht-river-glitter {
+    right: calc(6% - 32px);
+  }
+}
+
+/* ───────────── Motion ───────────── */
+@keyframes ht-flow {
+  from { transform: translateX(calc(-1 * var(--tile))); }
+  to { transform: translateX(0); }
+}
+@keyframes ht-drift {
+  from { transform: translateX(-10vw); }
+  to { transform: translateX(108vw); }
+}
+@keyframes ht-bob {
+  from { transform: translateY(-1.5px) rotate(-3deg); }
+  to { transform: translateY(1.5px) rotate(3deg); }
+}
+@keyframes ht-flicker {
+  0% { transform: scale(1, 1); opacity: 1; }
+  30% { transform: scale(0.92, 1.08) rotate(-2deg); opacity: 0.9; }
+  60% { transform: scale(1.05, 0.95) rotate(2deg); opacity: 1; }
+  100% { transform: scale(0.96, 1.04); opacity: 0.85; }
+}
+@keyframes ht-fade {
+  from { opacity: 0.55; }
+  to { opacity: 1; }
+}
+@keyframes ht-shimmer {
+  from { opacity: 0.25; transform: translateX(-4px); }
+  to { opacity: 0.95; transform: translateX(4px); }
+}
+@keyframes ht-mist {
+  from { transform: translateX(-6%); }
+  to { transform: translateX(6%); }
+}
+@keyframes ht-lap {
+  from { transform: translateY(-2px) scaleY(0.8); opacity: 0.45; }
+  to { transform: translateY(3px) scaleY(1.15); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ht-wave {
+    animation: ht-flow var(--speed) linear infinite;
+  }
+  .ht-diya {
+    animation: ht-drift var(--dur) linear infinite;
+    animation-delay: var(--delay);
+  }
+  .ht-diya-bob {
+    animation: ht-bob 2.8s ease-in-out infinite alternate;
+    animation-delay: var(--delay);
+  }
+  .ht-diya-flame {
+    animation: ht-flicker 0.9s ease-in-out infinite alternate;
+  }
+  .ht-diya-glow,
+  .ht-diya-reflect {
+    animation: ht-fade 1.3s ease-in-out infinite alternate;
+  }
+  .ht-river-glitter {
+    animation: ht-shimmer 1.7s ease-in-out infinite alternate;
+  }
+  .ht-river-glitter.is-b {
+    animation-duration: 2.3s;
+    animation-direction: alternate-reverse;
+  }
+  .ht-river-lights.is-b {
+    animation: ht-fade 2.6s ease-in-out infinite alternate;
+  }
+  .ht-river-mist {
+    animation: ht-mist 38s ease-in-out infinite alternate;
+  }
+  .ht-river-foam {
+    animation: ht-lap 3.6s ease-in-out infinite alternate;
+  }
+  /* Paused by the button, or while the river is off screen. */
+  .ht-river:is([data-playing="false"], [data-visible="false"]) * {
+    animation-play-state: paused !important;
+  }
+}

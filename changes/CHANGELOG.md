@@ -2,6 +2,25 @@
 
 Newest first. Never rewrite old entries.
 
+## 2026-12-22 — River flow component (Triveni Sangam at night)
+
+**What**
+- `components/home/river-flow.tsx` + `app/river.css`: a CSS-only river scene placed between
+  "A day here" and "How to book" (DESIGN.md §4.6a). Layers: sky, moon, far bank of tent
+  silhouettes with twinkling lights, mist, two-coloured water with a confluence seam, 9 seamless
+  ripple/trough/streak layers with depth (far slow, near fast), moonlight shimmer column, 6
+  drifting diyas (bob, flicker, glow, reflection), lapping foam, shore fading into the page.
+- Only `transform`/`opacity` animate. Time-based loop → pause button (WCAG 2.2.2), paused off
+  screen (IntersectionObserver), static with reduced motion. Copy in `river` (home.ts).
+
+**Verified**
+- `pnpm typecheck` ✔ · `pnpm lint` ✔ · `pnpm check` 22/22 ✔ · `pnpm build` ✔.
+- Headless Chrome, motion on, at 1440 / 390 / 320 px: frames 1.5 s apart show the diyas and
+  ripples moving; after pressing pause the diyas stay put; no horizontal overflow. Layout fixed
+  after the first check (caption crossed the horizon; moon under the pause button; ripples in
+  the phone sky).
+- Not verified: frame rate on a low-end phone, Safari.
+
 ## 2026-12-22 — All landing sections redesigned with modern graphics and scroll animation
 
 **What** (details: DESIGN.md §4, §7)

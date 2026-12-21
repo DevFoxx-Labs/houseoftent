@@ -1,6 +1,8 @@
 @import "tailwindcss";
 /* Landing-page motion: scroll-driven CSS, static without support or with reduced motion. */
 @import "./motion.css";
+/* River flow scene (components/home/river-flow.tsx). */
+@import "./river.css";
 
 /*
  * `dark:` = the "lantern night" theme (DESIGN.md §3.3): the header switch sets

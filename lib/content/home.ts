@@ -163,6 +163,14 @@ export const day = {
   ],
 };
 
+/** River band between "A day here" and "How to book" (components/home/river-flow.tsx). */
+export const river = {
+  eyebrow: "Triveni Sangam",
+  line: "Where the Ganga, the Yamuna and the unseen Saraswati meet",
+  pause: "Pause the river animation",
+  play: "Play the river animation",
+};
+
 export const booking = {
   eyebrow: "How to book",
   title: "Four simple steps",
