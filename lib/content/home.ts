@@ -18,6 +18,7 @@ import {
   SunriseIcon,
   SunsetIcon,
   TentIcon,
+  WhatsappIcon,
 } from "@hugeicons/core-free-icons";
 import type { IconSvgElement } from "@hugeicons/react";
 import { photos, type PhotoKey } from "./photos.ts";
@@ -93,6 +94,15 @@ export const experience = {
     "For families, elders, seekers and curious travellers alike",
   ],
   photos: ["experienceTent", "experienceRiver"] as PhotoKey[],
+  /** Round badge on the photo collage (three short lines). */
+  badge: ["Live", "alongside", "Kalpvasis"],
+  /** Floating chip on the collage. Traditional span of Kalpvas (same as the Magh Mela site's guide). */
+  monthChip: { label: "The Kalpvas month", value: "Paush Purnima to Maghi Purnima" },
+};
+
+/** Scroll-linked word ribbon between "the experience" and the listing. Decorative (aria-hidden). */
+export const ribbon = {
+  words: ["Kalpvas", "Sangam", "Satsang", "Canvas & lanterns", "Bhandara", "Aarti", "Katha", "Simple living"],
 };
 
 export const staysIntro = {
@@ -156,6 +166,8 @@ export const day = {
 export const booking = {
   eyebrow: "How to book",
   title: "Four simple steps",
+  body: "No forms, no app. Just a conversation with us, and a written confirmation before you pay anything.",
+  stepLabel: "Step",
   steps: [
     { icon: TentIcon, title: "Choose", body: "Pick a tent or pandal and the dates you want." },
     { icon: Message01Icon, title: "Message us", body: "Call or WhatsApp us on the numbers on this page. Tell us your dates and group size." },
@@ -163,7 +175,10 @@ export const booking = {
     { icon: HandPrayerIcon, title: "Arrive", body: "We share the camp location and how to reach it, including on bathing days when roads close." },
   ],
   safety: {
+    photo: "safetyStill" as PhotoKey,
+    eyebrow: "Before you pay",
     title: "Keep your money safe",
+    rules: ["Our numbers only", "Written confirmation first", "Business account only"],
     body: "Every Mela, fake pages sell tents that don't exist. Book only through the numbers on this website, pay only after a written confirmation, and never pay a personal account because of a social-media message. If you are cheated, call **1930** or report at [cybercrime.gov.in](https://cybercrime.gov.in).",
   },
 };
@@ -192,6 +207,11 @@ export const ways = {
 export const faq = {
   eyebrow: "Questions",
   title: "Before you come",
+  help: {
+    title: "Still have a question?",
+    body: "Ask us directly. We would rather answer now than have you guess.",
+    cta: { label: "Ask us", href: `#${SECTION_IDS.enquire}` },
+  },
   items: [
     {
       q: "Do I have to keep the Kalpvas vow?",
@@ -227,6 +247,12 @@ export const enquire = {
   call: "Call us",
   whatsapp: "WhatsApp us",
   hoursLabel: "We answer",
+  /** "How we work" cards beside the enquiry text. */
+  methods: [
+    { icon: WhatsappIcon, title: "WhatsApp", body: "Tell us your dates and group size" },
+    { icon: Message01Icon, title: "A personal reply", body: "From our booking desk, not a bot" },
+    { icon: CheckmarkBadge01Icon, title: "In writing", body: "Stay, dates and amount confirmed before you pay" },
+  ],
   closedTitle: "Enquiries open soon",
   closedBody: `We are preparing our camp for the Magh Mela ${season.year}. Our phone and WhatsApp numbers will appear here as soon as bookings open.`,
   privacy:
@@ -263,6 +289,7 @@ export const referencedPhotos: PhotoKey[] = [
   ...hero.slides.flatMap((s) => ("phone" in s && s.phone ? [s.photo, s.phone] : [s.photo])),
   ...experience.photos,
   ...day.moments.map((m) => m.photo),
+  booking.safety.photo,
   closing.photo,
 ];
 

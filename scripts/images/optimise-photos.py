@@ -32,6 +32,9 @@ MAP = {
     "HT-G02": ("Lantern Framed River Sunrise.png", 1254),
     "HT-G03": ("Golden-Hour Tent Encampment.png", 941),
     "HT-W02": ("Golden Sunrise Desert Tent Camp.png", 1254),
+    # Graphics: booking-safety still life, canvas-stripe texture tile (shown faint, 240 px tile)
+    "HT-G04": ("Warm Ritual Still Life on Striped Mat.png", 900),
+    "HT-B04": ("Camping Tent Stripe Pattern.png", 480),
     # Tents & pandals listing (AI placeholders — real photos before bookings, gap G-01)
     "HT-S01": ("Golden Riverside Tent Camp.png", 1000),
     "HT-S02": ("Warm Golden Light in a Traditional Canvas Tent.png", 1000),

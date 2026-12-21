@@ -20,7 +20,8 @@ export function SiteFooter({ onHome = true }: { onHome?: boolean }) {
     },
   ];
   return (
-    <footer className="bg-brand-deep text-brand-ink">
+    // Jhalar (tent valance) top edge in the footer colour: app/globals.css.
+    <footer className="ht-jhalar relative bg-brand-deep text-brand-ink [--jhalar:var(--brand-deep)]">
       <div className="container-camp grid gap-10 py-12 md:grid-cols-[1.6fr_1fr_1fr]">
         <div>
           <Logo inverse />

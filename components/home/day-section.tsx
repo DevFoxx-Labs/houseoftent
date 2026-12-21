@@ -20,7 +20,12 @@ const DAY_SIZES =
 export function DaySection() {
   const total = String(day.moments.length).padStart(2, "0");
   return (
-    <section id={SECTION_IDS.day} aria-labelledby="day-title" className="scroll-mt-16 bg-night text-white">
+    <section
+      id={SECTION_IDS.day}
+      aria-labelledby="day-title"
+      style={{ "--jhalar": "var(--night)" } as CSSProperties}
+      className="ht-jhalar relative scroll-mt-16 bg-night text-white"
+    >
       <div className="container-camp pt-14 pb-8 md:pt-20 md:pb-10">
         <p className="ht-rise eyebrow flex items-center gap-3 text-accent">
           <span>{day.eyebrow}</span>

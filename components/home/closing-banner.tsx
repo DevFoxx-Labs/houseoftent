@@ -16,7 +16,10 @@ export function ClosingBanner() {
       </div>
       <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[rgb(20_12_6/0.55)]" />
       <div className="container-camp flex min-h-64 flex-col items-center justify-center py-16 text-center md:min-h-80">
-        <h2 id="closing-title" className="font-serif text-[clamp(2rem,4.2vw,3.25rem)] leading-[1.1] font-bold text-balance">
+        <h2
+          id="closing-title"
+          className="ht-scale-in max-w-4xl font-serif text-[clamp(2.25rem,5.5vw,4.5rem)] leading-[1.02] font-bold text-balance"
+        >
           <SplitWords text={closing.title} />
         </h2>
         <p className="ht-rise mt-4 max-w-xl text-[1.0625rem] text-white/90" style={{ "--i": 3 } as CSSProperties}>

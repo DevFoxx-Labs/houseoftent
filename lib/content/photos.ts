@@ -30,6 +30,11 @@ import G01 from "../../assets/photos/HT-G01.webp";
 import G02 from "../../assets/photos/HT-G02.webp";
 import G03 from "../../assets/photos/HT-G03.webp";
 import W02 from "../../assets/photos/HT-W02.webp";
+import G04 from "../../assets/photos/HT-G04.webp";
+import B04 from "../../assets/photos/HT-B04.webp";
+
+/** Canvas-stripe texture tile (HT-B04), shown faint behind bands. Decorative, not a photo slot. */
+export const canvasPattern = B04;
 
 export type PhotoSlot = {
   id: string;
@@ -65,6 +70,7 @@ export const photos = {
   heroRiverPhone: slot("HT-G03", "Canvas tents with saffron flags and a lantern beside a tulsi pot at golden hour.", G03),
   heroDusk: slot("HT-L04", "A tent camp glowing with lanterns along the river at dusk, flags against an orange sky.", L04),
   closing: slot("HT-W02", "", W02),
+  safetyStill: slot("HT-G04", "A phone, a folded receipt, a brass lota and marigolds on a striped mat.", G04),
   dayDawn: slot("HT-D01", "Pilgrims in shawls walking to the river with lamps in the pre-dawn fog.", D01),
   dayMorning: slot("HT-D02", "A woman watering a tulsi plant beside sprouting barley outside a tent.", D02),
   dayMidday: slot("HT-D03", "Listeners seated on durries inside a pandal during a katha.", D03),

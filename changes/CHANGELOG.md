@@ -2,6 +2,30 @@
 
 Newest first. Never rewrite old entries.
 
+## 2026-12-22 — All landing sections redesigned with modern graphics and scroll animation
+
+**What** (details: DESIGN.md §4, §7)
+- Promise strip: gradient icon tiles (pop in, tilt on hover), self-drawing accent rules.
+- The experience: layered photo collage with two scroll speeds, "Live alongside Kalpvasis" badge
+  with a scroll-turning dotted ring, glass "Kalpvas month" chip, sun glow.
+- New `WordRibbon`: two crossing tilted bands of words sliding with the scroll (decorative).
+- Tents & pandals: jhalar (tent valance) top edge, canvas-stripe texture (HT-B04 tile, 15 KB),
+  numbered cards with outlined numerals, glass kind chip, hover gradient border + image zoom,
+  price panel, button shine.
+- A day here: jhalar edge. How to book: self-drawing timeline + popping step badges; safety
+  advice as a split card with the HT-G04 still life and rule pills. Ways: bento grid with a
+  textured "What to bring" card. FAQ: rounded cards, +/× toggle, answer fade, sticky help card.
+  Enquire: split card with texture, scroll-linked lantern glow, glass "how we work" cards.
+  Closing title scales in. Footer: jhalar edge.
+- The enquiry glow was an endless loop; it now follows the scroll (no autoplaying motion).
+- All motion is CSS (transform/opacity) inside the reduced-motion + `@supports` guards.
+
+**Verified**
+- `pnpm typecheck` ✔ · `pnpm lint` ✔ · `pnpm check` 22/22 ✔ · `pnpm build` ✔.
+- Headless Chrome, motion on: every section screenshotted at 1440 px (light) and 390 px (dark);
+  collage at 390 and 320 px (chip moved lower on small phones after the check). No horizontal overflow.
+- Not verified: Safari/Firefox (static fallback), real devices, Lighthouse.
+
 ## 2026-12-22 — Hero redesigned as a modern carousel
 
 **What**

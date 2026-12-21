@@ -120,16 +120,17 @@ image-prompts §6. Once chosen, run the brand-identity kit and swap in the gener
 |---|---|---|---|
 | 4.1 | **Header** (64 px, sticky, blur) | `SiteHeader` | Logo · anchor nav (≥ 1024 px) · theme toggle · **Enquire** button · menu (`<dialog>`) on phones |
 | 4.2 | **Hero carousel** (redesigned 2026-12-22) | `Hero` (server copy) + `HeroCarousel` (client) | Full-bleed photo carousel behind fixed copy (eyebrow, H1 "Live the Mela the way Kalpvasis do", subtitle, two buttons). **4 slides** from `hero.slides` (Dawn in the camp · The view from your tent · Tents by the river · Lanterns at dusk), each optionally art-directed with a portrait phone crop. Slide 1 server-rendered + preloaded per media query = LCP; slides 2–4 render after `load`. Cross-fade 1 s + slow 9 s settle-zoom (8 % → 0). **Controls:** a row of labelled tabs ("01 Dawn in the camp") with a 3 px bar each — done = full, current fills over 7 s, upcoming empty; glass pause / previous / next buttons; on desktop a glass **"Up next"** card with the next photo's thumbnail. Phones: bars without labels + the current label above them, swipe left/right, pause button (arrows hidden < 640 px). Keyboard ← →. Autoplay 7 s, pauses while the pointer is over the controls or focus is inside, off with reduced motion; the timer resumes with the time left so it stays in step with the bar. Phone height = one screen minus header and enquiry bar, so controls are never covered. Scrims: left + bottom (desktop), bottom (phone). Fallback with no photos: night-canvas gradient |
-| 4.3 | **Promise strip** | `PromiseStrip` | 4 items, 2 × 2 on phones, 4 columns ≥ 1024 px, hairline dividers |
-| 4.4 | **The experience** | `ExperienceSection` | Text (Kalpvas explained, "alongside", 3 checkmarks) + two offset photos (4:5 and 3:4) |
-| 4.5 | **Our tents & pandals** | `StaysSection` | Sand band. Intro + unconfirmed note. Groups "Tents" and "Pandals". Cards: 4:3 photo with kind chip, name, tagline, description, inclusions, price or "Price on request", availability, capacity, one action. Phones: swipe row (84 % cards); 2 cols ≥ 768; 3 cols ≥ 1280 |
+| 4.3 | **Promise strip** | `PromiseStrip` | 4 items, 2 × 2 on phones, 4 columns ≥ 1024 px, hairline dividers. Gradient icon tiles pop in, an accent rule draws along each top, tiles tilt on hover |
+| 4.4 | **The experience** | `ExperienceSection` | Text (Kalpvas explained, "alongside", 3 checkmarks as small cards) + a layered **collage**: tent photo (4:5, back) and river photo (3:4, front, paper ring) moving at two scroll speeds; round brand badge "Live alongside Kalpvasis" with a dotted ring (`ht-ring`) that turns with the scroll; glass chip "The Kalpvas month — Paush Purnima to Maghi Purnima"; soft sun glow behind |
+| 4.4a | **Word ribbon** (new) | `WordRibbon` | Two crossing tilted bands: deep geru with big serif words (every other one outlined), marigold behind with small caps; they slide in opposite directions with the scroll. Decorative, `aria-hidden`; words in `ribbon.words` |
+| 4.5 | **Our tents & pandals** | `StaysSection` | Sand band with a **jhalar** (scalloped tent-valance) top edge and the canvas-stripe texture fading down. Intro + unconfirmed note (side by side ≥ 1024 px). Group headings with a count chip and a line that draws in. Cards: numbered with outlined "01", glass kind chip, image zoom + gradient-border glow on hover, price panel, shine on the button. Groups "Tents" and "Pandals". Cards: 4:3 photo with kind chip, name, tagline, description, inclusions, price or "Price on request", availability, capacity, one action. Phones: swipe row (84 % cards); 2 cols ≥ 768; 3 cols ≥ 1280 |
 | 4.6 | **A day here** (pinned scroll story) | `DaySection` | Ported from the Magh Mela site's "A day at the Mela". Night band with eyebrow, H2, intro and an "Illustrative images" note, then a 460vh section whose stage sticks to the screen (`100dvh`, minus the enquiry bar below `lg`). Each of the 5 moments (before dawn → night) gets 20 % of the scroll: its full-bleed photo fades in over the previous one and settles from a 1.12 zoom, its caption ("01 / 05", icon, time, h3, text) rises in and out, and a marigold line fills along the bottom. **Without motion** (reduced motion / no scroll timelines) the same markup is a 1 / 2 / 3-column grid of 16:10 photo cards. Photos decorative (`alt=""`); text in `home.day` |
-| 4.7 | **How to book** | `BookingSection` | 4 numbered step cards + "Keep your money safe" callout (1930, cybercrime.gov.in) |
-| 4.8 | **Living by the Mela's ways** | `WaysSection` | 4 customs + "What to bring" card on `brand-deep` |
-| 4.9 | **Questions** | `FaqSection` | Native `<details>`, no JS |
-| 4.10 | **Footer** | `SiteFooter` | `brand-deep`. Logo, mission, "Your stay" + "Trust & privacy" columns, Hindi notices link, © + org name, **Cookie preferences**, independence disclaimer |
-| 4.11 | **Enquire** | `EnquireSection` | `brand-deep` card with lantern glow. WhatsApp + Call buttons, hours, privacy line. "Enquiries open soon" when numbers are unset |
-| 4.12 | **Closing banner** | `ClosingBanner` | Full-bleed dusk photo, scrim, "Come for the river. Stay for the rhythm.", CTA |
+| 4.7 | **How to book** | `BookingSection` | Header + one-line promise; a **timeline**: icon badges that pop in on a line that draws itself (horizontal ≥ 1024 px, vertical on phones), "Step 01–04". Then "Keep your money safe" as a split card: still-life photo (HT-G04, drifting) + three rule pills + the 1930 / cybercrime.gov.in text |
+| 4.8 | **Living by the Mela's ways** | `WaysSection` | **Bento grid**: intro + four custom cards (gradient icon tiles, hover lift/glow) on the left two columns; a tall "What to bring" card on `brand-deep` with the canvas texture, a scroll-linked lantern glow and numbered items |
+| 4.9 | **Questions** | `FaqSection` | Native `<details>` as rounded cards (number, question, round + that turns into × and fills brand), answer eases in. Sticky intro with a "Still have a question?" card (≥ 1024 px). No JS |
+| 4.10 | **Footer** | `SiteFooter` | Jhalar top edge. `brand-deep`. Logo, mission, "Your stay" + "Trust & privacy" columns, Hindi notices link, © + org name, **Cookie preferences**, independence disclaimer |
+| 4.11 | **Enquire** | `EnquireSection` | `brand-deep` split card with canvas texture and a lantern glow that brightens with the scroll. Left: WhatsApp + Call buttons, hours, privacy line ("Enquiries open soon" when numbers are unset). Right: three glass "how we work" cards (WhatsApp · a personal reply · in writing), stepped in on desktop |
+| 4.12 | **Closing banner** | `ClosingBanner` | Full-bleed sunrise-tents photo (HT-W02), scrim, big title "Come for the river. Stay for the rhythm." that scales in as it arrives, CTA |
 | — | **Mobile enquiry bar** | `MobileEnquiryBar` | Fixed bottom bar < 1024 px: WhatsApp + Call, or "See our tents & pandals" |
 
 Page order: hero → promises → experience → stays → day → how to book → ways → FAQ → enquire →
@@ -167,7 +168,13 @@ Same rules as the Magh Mela site: only `transform`/`opacity`; everything inside
 is complete without it. Effects: hero load-in (once), hero depth (copy rises, photo drifts),
 scroll progress bar, section titles word by word, eyebrow rules drawing, card rise/tilt, icon
 hops, photos drifting inside frames, the pinned "A day here" story (§4.6, the one pinned section
-on the page), closing-banner parallax, lantern glow on the enquiry card. No JS animation library, no scroll hijacking.
+on the page), closing-banner parallax and title scale-in, collage depth layers (`ht-depth-slow/fast`),
+the turning badge ring (`ht-spin`), the word ribbon (`ht-ribbon`), self-drawing lines
+(`ht-draw-x/y`), popping icon tiles (`ht-pop`), the scroll-linked lantern glow (`ht-glow`), the FAQ
+answer fade. **No time-based loops** besides the hero carousel (which has a pause button).
+Static graphics in `app/globals.css`: jhalar edge (`ht-jhalar`), canvas texture (`ht-pattern`,
+HT-B04 tile 15 KB), hover gradient border (`ht-card-glow`), button shine (`ht-shine`), outlined
+text (`ht-outline-text`). No JS animation library, no scroll hijacking.
 
 ## 8. Accessibility (WCAG 2.2 AA)
 Contrast pairs from §3.2 only; landmarks; skip link; visible focus ring (`accent-icon`);

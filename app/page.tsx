@@ -3,6 +3,7 @@ import { Hero } from "@/components/home/hero";
 import { PromiseStrip } from "@/components/home/promise-strip";
 import { ExperienceSection } from "@/components/home/experience-section";
 import { StaysSection } from "@/components/home/stays-section";
+import { WordRibbon } from "@/components/home/word-ribbon";
 import { DaySection } from "@/components/home/day-section";
 import { BookingSection } from "@/components/home/booking-section";
 import { WaysSection } from "@/components/home/ways-section";
@@ -30,6 +31,7 @@ export default function HomePage() {
       <Hero />
       <PromiseStrip />
       <ExperienceSection />
+      <WordRibbon />
       <StaysSection />
       <DaySection />
       <BookingSection />
