@@ -69,3 +69,29 @@ test("every photo slot has a prompt in docs/design/image-prompts.md", () => {
   assert.ok(photoKeys.length >= 10, "photo slots parsed");
   for (const { id } of photoKeys) assert.ok(doc.includes(`#### ${id} `), `no prompt for ${id} in image-prompts.md`);
 });
+
+// Brand assets (docs/brand/BRAND.md): every file lib/brand.ts points at exists at the stated size,
+// and the manifest icons exist. PNG size is read from the IHDR header (no extra packages).
+import { existsSync } from "node:fs";
+import { brand } from "../lib/brand.ts";
+
+function pngSize(file: string): { width: number; height: number } {
+  const b = readFileSync(file);
+  assert.equal(b.toString("ascii", 1, 4), "PNG", `${file} is not a PNG`);
+  return { width: b.readUInt32BE(16), height: b.readUInt32BE(20) };
+}
+
+test("brand: logo files exist at the sizes in lib/brand.ts", () => {
+  for (const asset of [brand.logo, brand.logoMonoDark, brand.mark, brand.organizationLogo, brand.ogDefault]) {
+    const size = pngSize(`public${asset.src}`);
+    assert.deepEqual(size, { width: asset.width, height: asset.height }, asset.src);
+  }
+  for (const src of Object.values(brand.backdrop)) assert.ok(existsSync(`public${src}`), src);
+  const manifestSrc = readFileSync("app/manifest.ts", "utf8");
+  const icons = [...manifestSrc.matchAll(/src: "(\/brand\/icons\/[^"]+)", sizes: "(\d+)x(\d+)"/g)];
+  assert.ok(icons.length >= 4, "manifest lists the brand icons");
+  for (const [, src, w, h] of icons) assert.deepEqual(pngSize(`public${src}`), { width: +w, height: +h }, src);
+  for (const f of ["app/favicon.ico", "app/icon.png", "app/apple-icon.png", "app/opengraph-image.jpg", "app/twitter-image.jpg"]) {
+    assert.ok(existsSync(f), f);
+  }
+});

@@ -1,0 +1,503 @@
+{
+  "name": "House of Tent",
+  "slug": "house-of-tent",
+  "tagline": "Live the Magh Mela the way Kalpvasis do",
+  "generatedBy": "brand-identity-kit",
+  "generatedAt": "2026-12-23T16:37:50.773Z",
+  "target": "next-app",
+  "colors": {
+    "dark": "#450409",
+    "accent": "#E8962C",
+    "iconBackground": "#450409",
+    "palette": [
+      {
+        "hex": "#F9C35B",
+        "role": "accent",
+        "share": 0.379
+      },
+      {
+        "hex": "#E8942A",
+        "role": "ink",
+        "share": 0.264
+      },
+      {
+        "hex": "#FCE6A6",
+        "role": "ink",
+        "share": 0.153
+      },
+      {
+        "hex": "#8C3C03",
+        "role": "dark",
+        "share": 0.061
+      }
+    ]
+  },
+  "files": {
+    "public/brand/logo/house-of-tent-logo.png": {
+      "src": "/brand/logo/house-of-tent-logo.png",
+      "width": 1155,
+      "height": 636,
+      "group": "logos",
+      "usage": "Full logo — Light backgrounds (default)"
+    },
+    "public/brand/mark/house-of-tent-mark.png": {
+      "src": "/brand/mark/house-of-tent-mark.png",
+      "width": 1648,
+      "height": 878,
+      "group": "logos",
+      "usage": "Symbol only — Light backgrounds (default)"
+    },
+    "public/brand/logo/house-of-tent-logo-reverse.png": {
+      "src": "/brand/logo/house-of-tent-logo-reverse.png",
+      "width": 1155,
+      "height": 636,
+      "group": "logos",
+      "usage": "Full logo — Dark backgrounds (dark colour → white, light details → dark)"
+    },
+    "public/brand/mark/house-of-tent-mark-reverse.png": {
+      "src": "/brand/mark/house-of-tent-mark-reverse.png",
+      "width": 1648,
+      "height": 878,
+      "group": "logos",
+      "usage": "Symbol only — Dark backgrounds (dark colour → white, light details → dark)"
+    },
+    "public/brand/logo/house-of-tent-logo-mono-white.png": {
+      "src": "/brand/logo/house-of-tent-logo-mono-white.png",
+      "width": 1155,
+      "height": 636,
+      "group": "logos",
+      "usage": "Full logo — Over photos and video, one-colour white"
+    },
+    "public/brand/mark/house-of-tent-mark-mono-white.png": {
+      "src": "/brand/mark/house-of-tent-mark-mono-white.png",
+      "width": 1648,
+      "height": 878,
+      "group": "logos",
+      "usage": "Symbol only — Over photos and video, one-colour white"
+    },
+    "public/brand/logo/house-of-tent-logo-mono-dark.png": {
+      "src": "/brand/logo/house-of-tent-logo-mono-dark.png",
+      "width": 1155,
+      "height": 636,
+      "group": "logos",
+      "usage": "Full logo — One-colour print in the brand's dark colour"
+    },
+    "public/brand/mark/house-of-tent-mark-mono-dark.png": {
+      "src": "/brand/mark/house-of-tent-mark-mono-dark.png",
+      "width": 1648,
+      "height": 878,
+      "group": "logos",
+      "usage": "Symbol only — One-colour print in the brand's dark colour"
+    },
+    "public/brand/logo/house-of-tent-logo-mono-black.png": {
+      "src": "/brand/logo/house-of-tent-logo-mono-black.png",
+      "width": 1155,
+      "height": 636,
+      "group": "logos",
+      "usage": "Full logo — One-colour print, stamps, fax, watermarks"
+    },
+    "public/brand/mark/house-of-tent-mark-mono-black.png": {
+      "src": "/brand/mark/house-of-tent-mark-mono-black.png",
+      "width": 1648,
+      "height": 878,
+      "group": "logos",
+      "usage": "Symbol only — One-colour print, stamps, fax, watermarks"
+    },
+    "public/brand/logo/house-of-tent-wordmark.png": {
+      "src": "/brand/logo/house-of-tent-wordmark.png",
+      "width": 1155,
+      "height": 197,
+      "group": "logos",
+      "usage": "Wordmark only — Light backgrounds (default)"
+    },
+    "public/brand/logo/house-of-tent-logo-1200w.png": {
+      "src": "/brand/logo/house-of-tent-logo-1200w.png",
+      "width": 1200,
+      "height": 661,
+      "group": "logos",
+      "usage": "Email / newsletter / documents, 1200 px wide"
+    },
+    "public/brand/logo/house-of-tent-logo-600w.png": {
+      "src": "/brand/logo/house-of-tent-logo-600w.png",
+      "width": 600,
+      "height": 330,
+      "group": "logos",
+      "usage": "Email / newsletter / documents, 600 px wide"
+    },
+    "public/brand/logo/house-of-tent-logo-300w.png": {
+      "src": "/brand/logo/house-of-tent-logo-300w.png",
+      "width": 300,
+      "height": 165,
+      "group": "logos",
+      "usage": "Email / newsletter / documents, 300 px wide"
+    },
+    "public/brand/logo/house-of-tent-wordmark-reverse.png": {
+      "src": "/brand/logo/house-of-tent-wordmark-reverse.png",
+      "width": 1155,
+      "height": 197,
+      "group": "logos",
+      "usage": "Wordmark only — Dark backgrounds (dark colour → white, light details → dark)"
+    },
+    "public/brand/logo/house-of-tent-logo-reverse-1200w.png": {
+      "src": "/brand/logo/house-of-tent-logo-reverse-1200w.png",
+      "width": 1200,
+      "height": 661,
+      "group": "logos",
+      "usage": "Email / newsletter / documents, 1200 px wide"
+    },
+    "public/brand/logo/house-of-tent-logo-reverse-600w.png": {
+      "src": "/brand/logo/house-of-tent-logo-reverse-600w.png",
+      "width": 600,
+      "height": 330,
+      "group": "logos",
+      "usage": "Email / newsletter / documents, 600 px wide"
+    },
+    "public/brand/logo/house-of-tent-logo-reverse-300w.png": {
+      "src": "/brand/logo/house-of-tent-logo-reverse-300w.png",
+      "width": 300,
+      "height": 165,
+      "group": "logos",
+      "usage": "Email / newsletter / documents, 300 px wide"
+    },
+    "public/brand/logo/house-of-tent-logo-stacked.png": {
+      "src": "/brand/logo/house-of-tent-logo-stacked.png",
+      "width": 1155,
+      "height": 597,
+      "group": "logos",
+      "usage": "Stacked lockup (symbol above name) — Light backgrounds (default)"
+    },
+    "public/brand/logo/house-of-tent-logo-stacked-reverse.png": {
+      "src": "/brand/logo/house-of-tent-logo-stacked-reverse.png",
+      "width": 1155,
+      "height": 597,
+      "group": "logos",
+      "usage": "Stacked lockup (symbol above name) — Dark backgrounds (dark colour → white, light details → dark)"
+    },
+    "public/brand/icons/favicon-16.png": {
+      "src": "/brand/icons/favicon-16.png",
+      "width": 16,
+      "height": 16,
+      "group": "icons",
+      "usage": "Favicon frame 16 px (inside favicon.ico)"
+    },
+    "public/brand/icons/favicon-32.png": {
+      "src": "/brand/icons/favicon-32.png",
+      "width": 32,
+      "height": 32,
+      "group": "icons",
+      "usage": "Favicon frame 32 px (inside favicon.ico)"
+    },
+    "public/brand/icons/favicon-48.png": {
+      "src": "/brand/icons/favicon-48.png",
+      "width": 48,
+      "height": 48,
+      "group": "icons",
+      "usage": "Favicon frame 48 px (inside favicon.ico)"
+    },
+    "app/favicon.ico": {
+      "src": null,
+      "width": 0,
+      "height": 0,
+      "group": "icons",
+      "usage": "Browser tab icon, 16/32/48 px"
+    },
+    "app/icon.png": {
+      "src": null,
+      "width": 192,
+      "height": 192,
+      "group": "icons",
+      "usage": "<link rel=\"icon\"> 192 px (Google Search favicon: multiple of 48 px)"
+    },
+    "app/apple-icon.png": {
+      "src": null,
+      "width": 180,
+      "height": 180,
+      "group": "icons",
+      "usage": "iOS home screen (apple-touch-icon), full square — iOS rounds it"
+    },
+    "public/brand/icons/icon-192.png": {
+      "src": "/brand/icons/icon-192.png",
+      "width": 192,
+      "height": 192,
+      "group": "icons",
+      "usage": "Web manifest icon (purpose any) 192 px"
+    },
+    "public/brand/icons/icon-maskable-192.png": {
+      "src": "/brand/icons/icon-maskable-192.png",
+      "width": 192,
+      "height": 192,
+      "group": "icons",
+      "usage": "Web manifest icon (purpose maskable) 192 px — symbol inside the 80 % safe circle"
+    },
+    "public/brand/icons/icon-512.png": {
+      "src": "/brand/icons/icon-512.png",
+      "width": 512,
+      "height": 512,
+      "group": "icons",
+      "usage": "Web manifest icon (purpose any) 512 px"
+    },
+    "public/brand/icons/icon-maskable-512.png": {
+      "src": "/brand/icons/icon-maskable-512.png",
+      "width": 512,
+      "height": 512,
+      "group": "icons",
+      "usage": "Web manifest icon (purpose maskable) 512 px — symbol inside the 80 % safe circle"
+    },
+    "public/brand/icons/icon-monochrome-512.png": {
+      "src": "/brand/icons/icon-monochrome-512.png",
+      "width": 512,
+      "height": 512,
+      "group": "icons",
+      "usage": "Web manifest icon (purpose monochrome) — Android themed icons"
+    },
+    "public/brand/seo/publisher-logo-60h.png": {
+      "src": "/brand/seo/publisher-logo-60h.png",
+      "width": 109,
+      "height": 60,
+      "group": "seo",
+      "usage": "Rectangular publisher logo, 60 px high (Google / AMP publisher.logo)"
+    },
+    "public/brand/seo/organization-logo-512.png": {
+      "src": "/brand/seo/organization-logo-512.png",
+      "width": 512,
+      "height": 512,
+      "group": "seo",
+      "usage": "Schema.org Organization.logo (square, ≥ 112 px), Google Publisher Center"
+    },
+    "public/brand/seo/web-story-publisher-logo-192.png": {
+      "src": "/brand/seo/web-story-publisher-logo-192.png",
+      "width": 192,
+      "height": 192,
+      "group": "seo",
+      "usage": "AMP Web Story publisher-logo-src (square, ≥ 96 px)"
+    },
+    "public/brand/social/og-default-1200x630.png": {
+      "src": "/brand/social/og-default-1200x630.png",
+      "width": 1200,
+      "height": 630,
+      "group": "seo",
+      "usage": "Default Open Graph / Twitter card at a stable URL (JSON-LD image fallback)"
+    },
+    "app/opengraph-image.png": {
+      "src": null,
+      "width": 1200,
+      "height": 630,
+      "group": "seo",
+      "usage": "Next.js opengraph-image convention — every page's share card unless a route overrides it"
+    },
+    "app/twitter-image.png": {
+      "src": null,
+      "width": 1200,
+      "height": 630,
+      "group": "seo",
+      "usage": "Next.js twitter-image convention — every page's share card unless a route overrides it"
+    },
+    "public/brand/social/avatar-800.png": {
+      "src": "/brand/social/avatar-800.png",
+      "width": 800,
+      "height": 800,
+      "group": "social",
+      "usage": "Profile photo (Facebook, Instagram, YouTube, WhatsApp, LinkedIn, Google Business) — survives the circle crop"
+    },
+    "public/brand/social/avatar-800-dark.png": {
+      "src": "/brand/social/avatar-800-dark.png",
+      "width": 800,
+      "height": 800,
+      "group": "social",
+      "usage": "Alternative dark profile photo"
+    },
+    "public/brand/social/x-header-1500x500.png": {
+      "src": "/brand/social/x-header-1500x500.png",
+      "width": 1500,
+      "height": 500,
+      "group": "social",
+      "usage": "X (Twitter) header"
+    },
+    "public/brand/social/facebook-cover-1640x624.png": {
+      "src": "/brand/social/facebook-cover-1640x624.png",
+      "width": 1640,
+      "height": 624,
+      "group": "social",
+      "usage": "Facebook page cover"
+    },
+    "public/brand/social/youtube-banner-2560x1440.png": {
+      "src": "/brand/social/youtube-banner-2560x1440.png",
+      "width": 2560,
+      "height": 1440,
+      "group": "social",
+      "usage": "YouTube channel art (content inside the 1546×423 safe area)"
+    },
+    "public/brand/social/linkedin-cover-1128x191.png": {
+      "src": "/brand/social/linkedin-cover-1128x191.png",
+      "width": 1128,
+      "height": 191,
+      "group": "social",
+      "usage": "LinkedIn company page cover"
+    },
+    "public/brand/store/app-icon-1024.png": {
+      "src": "/brand/store/app-icon-1024.png",
+      "width": 1024,
+      "height": 1024,
+      "group": "store",
+      "usage": "App Store icon (opaque, no rounded corners) and flutter_launcher_icons `image_path`"
+    },
+    "public/brand/store/play-store-icon-512.png": {
+      "src": "/brand/store/play-store-icon-512.png",
+      "width": 512,
+      "height": 512,
+      "group": "store",
+      "usage": "Google Play listing icon 512×512"
+    },
+    "public/brand/store/play-feature-graphic-1024x500.png": {
+      "src": "/brand/store/play-feature-graphic-1024x500.png",
+      "width": 1024,
+      "height": 500,
+      "group": "store",
+      "usage": "Google Play feature graphic"
+    },
+    "public/brand/store/android-adaptive-foreground-432.png": {
+      "src": "/brand/store/android-adaptive-foreground-432.png",
+      "width": 432,
+      "height": 432,
+      "group": "store",
+      "usage": "Android adaptive icon foreground (108 dp @4x, symbol inside the 66 dp safe zone) — flutter_launcher_icons `adaptive_icon_foreground`"
+    },
+    "public/brand/store/android-adaptive-background-432.png": {
+      "src": "/brand/store/android-adaptive-background-432.png",
+      "width": 432,
+      "height": 432,
+      "group": "store",
+      "usage": "Android adaptive icon background (#450409) — or use the colour directly"
+    },
+    "public/brand/store/android-notification-96.png": {
+      "src": "/brand/store/android-notification-96.png",
+      "width": 96,
+      "height": 96,
+      "group": "store",
+      "usage": "Android notification / status-bar icon (white on transparent)"
+    },
+    "docs/brand/trademark/house-of-tent-tm-wordmark-bw.jpg": {
+      "src": null,
+      "width": 944,
+      "height": 256,
+      "group": "trademark",
+      "usage": "Wordmark — the name exactly as styled in the logo, without the symbol; black and white (claims no colour). Upload this to the e-filing form."
+    },
+    "docs/brand/trademark/house-of-tent-tm-wordmark-bw-hires.png": {
+      "src": null,
+      "width": 2400,
+      "height": 648,
+      "group": "trademark",
+      "usage": "Wordmark — the name exactly as styled in the logo, without the symbol; black and white (claims no colour). High resolution for the attorney, certificate and print."
+    },
+    "docs/brand/trademark/house-of-tent-tm-wordmark-color.jpg": {
+      "src": null,
+      "width": 944,
+      "height": 256,
+      "group": "trademark",
+      "usage": "Wordmark — the name exactly as styled in the logo, without the symbol; in the logo's colours (colour claim). Upload this to the e-filing form."
+    },
+    "docs/brand/trademark/house-of-tent-tm-wordmark-color-hires.png": {
+      "src": null,
+      "width": 2400,
+      "height": 648,
+      "group": "trademark",
+      "usage": "Wordmark — the name exactly as styled in the logo, without the symbol; in the logo's colours (colour claim). High resolution for the attorney, certificate and print."
+    },
+    "docs/brand/trademark/house-of-tent-tm-logomark-bw.jpg": {
+      "src": null,
+      "width": 944,
+      "height": 556,
+      "group": "trademark",
+      "usage": "Logo mark — the symbol alone, without the name; black and white (claims no colour). Upload this to the e-filing form."
+    },
+    "docs/brand/trademark/house-of-tent-tm-logomark-bw-hires.png": {
+      "src": null,
+      "width": 2400,
+      "height": 1413,
+      "group": "trademark",
+      "usage": "Logo mark — the symbol alone, without the name; black and white (claims no colour). High resolution for the attorney, certificate and print."
+    },
+    "docs/brand/trademark/house-of-tent-tm-logomark-color.jpg": {
+      "src": null,
+      "width": 944,
+      "height": 556,
+      "group": "trademark",
+      "usage": "Logo mark — the symbol alone, without the name; in the logo's colours (colour claim). Upload this to the e-filing form."
+    },
+    "docs/brand/trademark/house-of-tent-tm-logomark-color-hires.png": {
+      "src": null,
+      "width": 2400,
+      "height": 1413,
+      "group": "trademark",
+      "usage": "Logo mark — the symbol alone, without the name; in the logo's colours (colour claim). High resolution for the attorney, certificate and print."
+    },
+    "docs/brand/trademark/house-of-tent-tm-composite-bw.jpg": {
+      "src": null,
+      "width": 944,
+      "height": 571,
+      "group": "trademark",
+      "usage": "Composite mark — the full logo (symbol + name) as one device; black and white (claims no colour). Upload this to the e-filing form."
+    },
+    "docs/brand/trademark/house-of-tent-tm-composite-bw-hires.png": {
+      "src": null,
+      "width": 2400,
+      "height": 1451,
+      "group": "trademark",
+      "usage": "Composite mark — the full logo (symbol + name) as one device; black and white (claims no colour). High resolution for the attorney, certificate and print."
+    },
+    "docs/brand/trademark/house-of-tent-tm-composite-color.jpg": {
+      "src": null,
+      "width": 944,
+      "height": 571,
+      "group": "trademark",
+      "usage": "Composite mark — the full logo (symbol + name) as one device; in the logo's colours (colour claim). Upload this to the e-filing form."
+    },
+    "docs/brand/trademark/house-of-tent-tm-composite-color-hires.png": {
+      "src": null,
+      "width": 2400,
+      "height": 1451,
+      "group": "trademark",
+      "usage": "Composite mark — the full logo (symbol + name) as one device; in the logo's colours (colour claim). High resolution for the attorney, certificate and print."
+    },
+    "docs/brand/trademark/word-mark.txt": {
+      "src": null,
+      "width": 0,
+      "height": 0,
+      "group": "trademark",
+      "usage": "Plain word mark (standard characters) — type this text; no image"
+    }
+  },
+  "manifestIcons": [
+    {
+      "src": "/brand/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/brand/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/brand/icons/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/brand/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/brand/icons/icon-monochrome-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "monochrome"
+    }
+  ]
+}

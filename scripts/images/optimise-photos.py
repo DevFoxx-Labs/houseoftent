@@ -35,6 +35,10 @@ MAP = {
     # Graphics: booking-safety still life, canvas-stripe texture tile (shown faint, 240 px tile)
     "HT-G04": ("Warm Ritual Still Life on Striped Mat.png", 900),
     "HT-B04": ("Camping Tent Stripe Pattern.png", 480),
+    # Realistic river scene (RIVER_VARIANT=photo): the twilight camp cut at the tents' base line
+    # (source row 688), so the image's bottom edge is the river bank; the water below is drawn
+    # live (components/home/river-photo.tsx). Full width kept: phones show a tall centre crop.
+    "HT-R01": ("Twilight Pilgrimage Camp by the River.png", 1916, 688),
     # Tents & pandals listing (AI placeholders — real photos before bookings, gap G-01)
     "HT-S01": ("Golden Riverside Tent Camp.png", 1000),
     "HT-S02": ("Warm Golden Light in a Traditional Canvas Tent.png", 1000),
@@ -50,8 +54,10 @@ MAP = {
 }
 
 
-def save_master(src: Path, dst: Path, max_w: int) -> None:
+def save_master(src: Path, dst: Path, max_w: int, crop_bottom: int | None = None) -> None:
     im = Image.open(src).convert("RGB")  # drops EXIF/GPS and alpha
+    if crop_bottom:  # keep rows 0..crop_bottom (in source pixels)
+        im = im.crop((0, 0, im.width, crop_bottom))
     if im.width > max_w:
         im = im.resize((max_w, round(im.height * max_w / im.width)), Image.LANCZOS)
     dst.parent.mkdir(parents=True, exist_ok=True)
@@ -61,7 +67,9 @@ def save_master(src: Path, dst: Path, max_w: int) -> None:
 def main() -> None:
     only = sys.argv[1] if len(sys.argv) > 1 else None
     done = total = 0
-    for slot, (name, max_w) in MAP.items():
+    for slot, entry in MAP.items():
+        name, max_w = entry[0], entry[1]
+        crop_bottom = entry[2] if len(entry) > 2 else None
         if only and only not in slot:
             continue
         src = SRC / name
@@ -69,7 +77,7 @@ def main() -> None:
             print(f"{slot}: missing {src}, skipped")
             continue
         dst = OUT / f"{slot}.webp"
-        save_master(src, dst, max_w)
+        save_master(src, dst, max_w, crop_bottom)
         total += dst.stat().st_size
         done += 1
         print(f"{slot}: {name} -> {dst} ({dst.stat().st_size / 1024:.0f} KB)")

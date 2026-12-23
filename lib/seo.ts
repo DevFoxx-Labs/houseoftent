@@ -5,6 +5,7 @@
 import type { Metadata } from "next";
 import { siteConfig } from "./site-config.ts";
 import { stays } from "./content/stays.ts";
+import { brand } from "./brand.ts";
 
 export function robotsMetadata(): Metadata["robots"] {
   return siteConfig.indexable ? { index: true, follow: true } : { index: false, follow: false };
@@ -44,6 +45,8 @@ export function lodgingJsonLd(): Record<string, unknown> | null {
     name: siteConfig.name,
     legalName: siteConfig.organisationName,
     url: siteConfig.url,
+    logo: new URL(brand.organizationLogo.src, siteConfig.url).href,
+    image: new URL(brand.ogDefault.src, siteConfig.url).href,
     description: siteConfig.description,
     areaServed: "Magh Mela, Prayagraj, Uttar Pradesh, India",
     makesOffer: stays.map((s) => ({

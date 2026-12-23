@@ -22,3 +22,12 @@ Only the owner can do these. Never tick one off without the owner's confirmation
 - [ ] Set up the **booking register** spreadsheet (PRD §7.4) with access only for the desk, camp manager and you.
 - [ ] Pick a **logo** direction (image-prompts §6), have it drawn as vector, then we run the brand kit.
 - [ ] Push the repo to GitHub, protect the main branch, make CI jobs required; MFA on GitHub, hosting and domain accounts.
+
+## 2026-12-23 — Brand kit (docs/brand/BRAND.md, docs/features/brand-identity.md)
+
+- [ ] Decide the **logo line**: keep "Temporary spaces. Extraordinary experiences." or change it (voice rules avoid superlatives).
+- [ ] Decide the **palette**: keep the logo maroon + gold next to the site's terracotta, or move the site towards maroon.
+- [ ] Get a **vector (SVG/AI) redraw** of the logo from a designer, the same design, before printing banners or flags.
+- [ ] **Trademark**: attorney search + filing (word mark "House of Tent" + logo); follow `docs/brand/trademark/TRADEMARK.md`. Use ™ only, never ® before registration. (Not legal advice.)
+- [ ] Upload the **social files** in `public/brand/social/` (avatar, X/Facebook/YouTube/LinkedIn covers) when the accounts exist.
+- [ ] After `SITE_URL` is set: test the link card in WhatsApp and the Facebook sharing debugger.

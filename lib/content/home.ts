@@ -169,6 +169,8 @@ export const river = {
   line: "Where the Ganga, the Yamuna and the unseen Saraswati meet",
   pause: "Pause the river animation",
   play: "Play the river animation",
+  soundOn: "Play the sound of the river",
+  soundOff: "Turn off the river sound",
 };
 
 export const booking = {

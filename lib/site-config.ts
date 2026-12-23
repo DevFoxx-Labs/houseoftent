@@ -29,3 +29,22 @@ export const siteConfig = {
 export const features = {
   booking: process.env.FEATURE_BOOKING === "true",
 } as const;
+
+export type RiverVariant = "css" | "photo";
+
+/**
+ * River section look (docs/features/river-section.md), build-time:
+ * - "css"   — illustrated Sangam at night, gradients only (default; also for any unknown value).
+ * - "photo" — the twilight camp photo with live WebGL water reflecting the tents.
+ * `RIVER_AUDIO_SRC` optionally points at a real recording in /public/audio (e.g. "/audio/sangam.mp3");
+ * unset or invalid = the sound is synthesised in the browser. Allow-listed so env can't inject a URL.
+ */
+export function riverConfig(env: Record<string, string | undefined> = process.env): {
+  variant: RiverVariant;
+  audioSrc: string | null;
+} {
+  const variant: RiverVariant = env.RIVER_VARIANT?.trim().toLowerCase() === "photo" ? "photo" : "css";
+  const src = env.RIVER_AUDIO_SRC?.trim() ?? "";
+  const audioSrc = /^\/audio\/[a-z0-9-]{1,60}\.(mp3|m4a|ogg|webm)$/.test(src) ? src : null;
+  return { variant, audioSrc };
+}

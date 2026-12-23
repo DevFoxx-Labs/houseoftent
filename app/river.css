@@ -265,6 +265,19 @@
   }
 }
 
+/* ── Realistic look (river-photo.tsx): photo + live water. Same layer classes as above. ── */
+.ht-river-photo {
+  --horizon: 58%;
+  height: clamp(26rem, 46vw, 38rem);
+  background: #15100f;
+}
+@media (width < 40rem) {
+  .ht-river-photo {
+    --horizon: 50%;
+    height: 30rem;
+  }
+}
+
 /* ───────────── Motion ───────────── */
 @keyframes ht-flow {
   from { transform: translateX(calc(-1 * var(--tile))); }

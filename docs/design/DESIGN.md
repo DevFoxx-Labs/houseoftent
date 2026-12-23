@@ -111,8 +111,12 @@ h2 `1.875–2.75rem`, card titles `1.375–1.5rem`, eyebrow `0.75rem / 0.25em / 
 | Capacity | `UserGroupIcon` |
 
 ### 3.8 Logo
-No logo yet. A text wordmark + `TentIcon` tile stands in (`components/site/logo.tsx`). Concepts:
-image-prompts §6. Once chosen, run the brand-identity kit and swap in the generated files.
+Gold tent + lotus on maroon (owner's artwork, 2026-12-23). Full rules, files and backdrops:
+[brand-identity.md](../features/brand-identity.md) and [docs/brand/BRAND.md](../brand/BRAND.md).
+Header (paper): gold symbol on a maroon tile + the name in Libre Caslon. Footer (brand-deep): full
+gold lockup. The full gold logo goes only on dark backgrounds; on light ones use `logo-mono-dark`.
+Logo colours (`lib/brand.ts`): maroon `#450409`, gold `#F9C764`, amber `#E8962C`, cream `#FAE7B2`.
+They are not UI tokens.
 
 ## 4. Landing page — section by section
 

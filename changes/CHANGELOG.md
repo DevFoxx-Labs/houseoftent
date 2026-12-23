@@ -2,6 +2,42 @@
 
 Newest first. Never rewrite old entries.
 
+## 2026-12-23 — Brand kit from the owner's logo (gold tent + lotus on maroon)
+
+**What**
+- Master: the owner's transparent PNG (`docs/brand/source/house-of-tent-logo.png`, trimmed from
+  `…-transparent-original.png`). The on-maroon JPG is kept as the backdrop source. No redrawing.
+- Brand kit (brand-identity-kit skill), colours fixed to the artwork (maroon `#450409`, amber
+  `#E8962C`), symbol/name split at 439 px: 67 files in `public/brand/` (logo, reverse, mono
+  white/dark/black, wordmark, stacked, 1200/600/300 widths, symbol in 5 colours, favicons, PWA
+  any/maskable/monochrome, Schema.org/publisher logos, OG, avatars, X/Facebook/YouTube/LinkedIn
+  covers, App/Play Store icons, Android adaptive + notification) and `docs/brand/` (BRAND.md,
+  preview, trademark kit: wordmark/logomark/composite B&W + colour JPG at 300 dpi, hi-res PNG,
+  word-mark.txt, TRADEMARK.md).
+- Wired in: `app/favicon.ico` (was Next default), `app/icon.png`, `app/apple-icon.png`,
+  `app/manifest.ts` (new), `lib/brand.ts` (paths + sizes), `components/site/logo.tsx` (header:
+  gold symbol on a maroon tile + live name; footer: full gold logo), JSON-LD `logo` + `image` in
+  `lib/seo.ts`.
+- Open Graph/Twitter card `app/opengraph-image.jpg` now shows the logo over the HT-G01 camp photo
+  under a maroon scrim (65 KB). Fixes G-12.
+- Maroon backdrops without the logo, plus logo cards (landscape/portrait/square WebP) in
+  `public/brand/backdrop/` from `scripts/brand/make-backdrops.py`.
+- Guard: `pnpm check:content` checks the `lib/brand.ts` files, their PNG sizes and the manifest icons.
+- Docs: `docs/features/brand-identity.md`, DESIGN.md §3.8.
+
+**Threat model:** static images and a manifest only. No new personal data, tracker, embed or
+processor, so notices and the cookie registry are unchanged. Images are served from `'self'` (CSP unchanged, `manifest-src 'self'` already set).
+The manifest has no `related_applications` and no external URLs.
+
+**Verified**
+- `pnpm typecheck` ✔ · `pnpm lint` ✔ · `pnpm check` 23/23 ✔ (new brand test) · `pnpm build` ✔
+  (`/manifest.webmanifest`, `/icon.png`, `/apple-icon.png`, `/opengraph-image.jpg` static).
+- `pnpm start` + headless Chrome: head has favicon (48), icon (192), apple-touch-icon (180),
+  manifest, og/twitter image 1200×630 with alt. Header at 1440 px light + dark and 390 px, footer
+  at 1440 + 390 px: logo renders, nothing clipped.
+- Not verified: real devices (home-screen icon), Lighthouse before/after (the header symbol adds
+  one small image request; the footer logo is below the fold and lazy).
+
 ## 2026-12-22 — River flow component (Triveni Sangam at night)
 
 **What**

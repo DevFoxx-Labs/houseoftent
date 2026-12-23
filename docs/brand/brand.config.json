@@ -1,0 +1,37 @@
+{
+  "name": "House of Tent",
+  "tagline": "Live the Magh Mela the way Kalpvasis do",
+  "strip": [
+    "Magh Mela · Prayagraj",
+    "Tents & pandals",
+    "Live alongside Kalpvasis"
+  ],
+  "slug": "house-of-tent",
+  "target": "next-app",
+  "publicDir": "public",
+  "outDir": "public/brand",
+  "docsDir": "docs/brand",
+  "font": "system-ui,\"Segoe UI\",\"Nirmala UI\",\"Noto Sans Devanagari\",\"Noto Sans\",sans-serif",
+  "fontFiles": [],
+  "colors": {
+    "dark": "#450409",
+    "accent": "#E8962C"
+  },
+  "split": {
+    "axis": "y",
+    "at": 439,
+    "side": "start"
+  },
+  "mark": null,
+  "groups": [
+    "logos",
+    "icons",
+    "seo",
+    "social",
+    "store",
+    "trademark"
+  ],
+  "iconBackground": "#450409",
+  "ogAlt": "House of Tent logo — a gold tent with a lotus — and the line: Live the Magh Mela the way Kalpvasis do",
+  "logo": "docs/brand/source/house-of-tent-logo.png"
+}

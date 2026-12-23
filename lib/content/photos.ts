@@ -32,6 +32,13 @@ import G03 from "../../assets/photos/HT-G03.webp";
 import W02 from "../../assets/photos/HT-W02.webp";
 import G04 from "../../assets/photos/HT-G04.webp";
 import B04 from "../../assets/photos/HT-B04.webp";
+import R01 from "../../assets/photos/HT-R01.webp";
+
+/**
+ * Twilight camp cut at the tents' base line (HT-R01, from the L04 original): the river bank is
+ * the image's bottom edge. Used by the realistic river (RIVER_VARIANT=photo). AI-made.
+ */
+export const riverScene = R01;
 
 /** Canvas-stripe texture tile (HT-B04), shown faint behind bands. Decorative, not a photo slot. */
 export const canvasPattern = B04;
