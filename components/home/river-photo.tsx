@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { riverScene } from "@/lib/content/photos";
-import { startWater, type WaterHandle } from "@/lib/river/water-gl";
+import type { WaterHandle } from "@/lib/river/water-gl";
 import { RiverControls, useOnScreen, useRiverSound, type RiverStrings } from "./river-controls";
 import { RiverDiyas } from "./river-diyas";
 
@@ -45,45 +45,61 @@ export function RiverPhoto({
   const water = useRef<WaterHandle | null>(null);
   const [playing, setPlaying] = useState(true);
   const [ready, setReady] = useState(false);
-  const started = useRef(false);
-  const unmounted = useRef(false);
+  const [armed, setArmed] = useState(false);
   const visible = useOnScreen(ref, "300px");
   const sound = useRiverSound(audioSrc, visible);
   const reduced = useSyncExternalStore(subscribeReduced, () => window.matchMedia(REDUCED).matches, () => true);
 
-  // Start WebGL the first time the river comes near the screen.
-  // (A ref, not state, marks "started": a state change would re-run this effect and cancel the load.)
+  // Arm once, the first time the river comes near the screen (no WebGL work before that).
   useEffect(() => {
-    if (started.current || !visible) return;
+    const el = ref.current;
+    if (!el || !("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          setArmed(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "300px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  // Load the photo and start WebGL. Each run has its own `cancelled` flag and cleans up after
+  // itself, so React's development double-mount (StrictMode) starts it cleanly the second time.
+  useEffect(() => {
+    if (!armed) return;
     const canvas = canvasRef.current;
     const section = ref.current;
     if (!canvas || !section) return;
-    started.current = true;
+    let cancelled = false;
     const img = new window.Image();
     img.decoding = "async";
     img.src = riverScene.src;
-    img
-      .decode()
-      .then(() => {
-        if (unmounted.current) return;
+    // Photo and shader code (separate chunk) load in parallel.
+    Promise.all([img.decode(), import("@/lib/river/water-gl")])
+      .then(([, { startWater }]) => {
+        if (cancelled) return;
         const horizon = () => parseFloat(getComputedStyle(section).getPropertyValue("--horizon")) / 100 || 0.58;
-        water.current = startWater(canvas, img, horizon, () => setReady(true));
+        water.current = startWater(canvas, img, horizon, () => {
+          if (!cancelled) setReady(true);
+        });
       })
-      .catch(() => undefined); // still picture stays
-  }, [visible]);
+      .catch(() => undefined); // the still picture stays
+    return () => {
+      cancelled = true;
+      water.current?.destroy();
+      water.current = null;
+      setReady(false);
+    };
+  }, [armed]);
 
-  // Animate only while on screen, playing and motion is welcome.
+  // Animate only while on screen, playing and motion is welcome (else one still frame).
   useEffect(() => {
     water.current?.setPlaying(ready && playing && visible && !reduced);
   }, [ready, playing, visible, reduced]);
-
-  useEffect(
-    () => () => {
-      unmounted.current = true;
-      water.current?.destroy();
-    },
-    [],
-  );
 
   return (
     <section
@@ -113,10 +129,16 @@ export function RiverPhoto({
 
         {/* Caption scrim, mist at the bank, diyas, foam, shore. */}
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_0%_0%,rgb(20_12_6/0.6),transparent)]" />
-        <div className="ht-river-mist" />
-        <div className="ht-river-surface">
-          <RiverDiyas />
-        </div>
+        {/* Until the GPU scene is ready (or without WebGL): CSS mist and diyas. The GPU scene
+            draws its own mist and diyas, with reflections and bloom. */}
+        {!ready && (
+          <>
+            <div className="ht-river-mist" />
+            <div className="ht-river-surface">
+              <RiverDiyas />
+            </div>
+          </>
+        )}
         <div className="ht-river-foam" />
         <div className="ht-river-shore" />
       </div>

@@ -20,6 +20,8 @@ export default function RiverPreviewPage() {
       <RiverSection variant="css" titleId="river-title-css" />
       <p className={label}>RIVER_VARIANT=photo — photo + live water</p>
       <RiverSection variant="photo" titleId="river-title-photo" />
+      <p className={label}>RIVER_VARIANT=3d — Three.js scene (procedural tents, shadows, mirror river)</p>
+      <RiverSection variant="3d" titleId="river-title-3d" />
       <div className="h-24" />
     </>
   );

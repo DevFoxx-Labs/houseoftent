@@ -3,7 +3,9 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { PauseIcon, PlayIcon, VolumeHighIcon, VolumeOffIcon } from "@hugeicons/core-free-icons";
 import { Icon } from "@/components/ui/icon";
-import { RiverSound } from "@/lib/river/river-sound";
+import type { RiverSound } from "@/lib/river/river-sound";
+
+type SoundModule = typeof import("@/lib/river/river-sound");
 
 export type RiverStrings = {
   pause: string;
@@ -28,12 +30,23 @@ export function useOnScreen(ref: RefObject<HTMLElement | null>, margin = "150px"
 /**
  * River sound on/off. Off by default; the audio engine is created on the first tap (browsers
  * require a gesture). While switched on it fades out when the section leaves the screen and back
- * in when it returns.
+ * in when it returns. The sound code is a separate chunk, fetched when the river is on screen
+ * (so it is ready before the tap, which keeps the tap a real user gesture for iOS).
  */
 export function useRiverSound(audioSrc: string | null, visible: boolean) {
   const sound = useRef<RiverSound | null>(null);
+  const mod = useRef<SoundModule | null>(null);
   const [on, setOn] = useState(false);
   const [unsupported, setUnsupported] = useState(false);
+
+  useEffect(() => {
+    if (!visible || mod.current) return;
+    import("@/lib/river/river-sound")
+      .then((m) => {
+        mod.current = m;
+      })
+      .catch(() => undefined);
+  }, [visible]);
 
   useEffect(() => {
     if (!on || !sound.current) return;
@@ -45,7 +58,8 @@ export function useRiverSound(audioSrc: string | null, visible: boolean) {
 
   const toggle = () => {
     if (!sound.current) {
-      sound.current = RiverSound.create(audioSrc);
+      if (!mod.current) return; // still loading (only possible in the first moment on screen)
+      sound.current = mod.current.RiverSound.create(audioSrc);
       if (!sound.current) {
         setUnsupported(true);
         return;

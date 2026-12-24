@@ -2,6 +2,60 @@
 
 Newest first. Never rewrite old entries.
 
+## 2026-12-24 — River: third look, real-time 3D (Three.js, procedural tents)
+
+**What** (owner approved adding Three.js and procedural tents)
+- Added `three` 0.188 (+ `@types/three`). Loaded with dynamic imports → separate chunks (~200 KB
+  gzip) fetched only when the river band nears the screen; not in the home page's first load.
+- `lib/river/scene-3d.ts`: procedural tents (instanced walls, roofs, doors; cloth, border and
+  valance drawn on canvas at runtime), PBR materials (cloth with sheen, sand, wet sand), dusk sun
+  with shadow mapping, mirror river (Reflector + custom wave shader: distortion, fresnel, sun
+  glints, haze), lanterns, campfire (flame shader, flickering light, embers), drifting diyas,
+  waving flags, far bridge and city lights (one Points draw call), procedural sky with clouds,
+  UnrealBloom + grading pass (split toning, vignette, grain), camera drift, adaptive quality.
+- `components/home/river-3d.tsx`; `RIVER_VARIANT=3d`; `/preview/river` shows all three looks.
+  Falls back to the illustrated look without WebGL.
+- Smaller home bundle: the photo look's shader code and the sound code are now loaded on demand
+  (river chunk 16.6 KB → 9.9 KB gzip).
+
+**Verified**
+- `pnpm typecheck` ✔ · `pnpm lint` ✔ · `pnpm check` ✔ · `pnpm build` ✔; three.js chunks absent from
+  the home page HTML.
+- Headless Chrome (SwiftShader) at 960 and 390 px: 3D canvas fades in, no console errors; first
+  render was blown out on the sun side → sun glow, bloom threshold, exposure and fog tuned; diya
+  flames enlarged. Photo look re-tested after the lazy-loading change.
+- Found: home page initial JS is 207 KB gzip (React + Next ≈ 157 KB of it) — over the 170 KB
+  budget before this work too; logged as G-18.
+- Not verified: frame rate on real phones, iOS Safari.
+
+## 2026-12-24 — River: second look (photo + cinematic WebGL water), river sound, switch
+
+**What** (docs/features/river-section.md, DESIGN.md §4.6b)
+- Two river looks, switched at build time with `RIVER_VARIANT` (`css` default | `photo`), in
+  `components/home/river-section.tsx`; `riverConfig()` in `lib/site-config.ts` (allow-listed).
+- `photo` look (`river-photo.tsx` + `lib/river/water-gl.ts`, plain WebGL 1, no library): the
+  twilight camp photo cut at the tents' base line (HT-R01, 116 KB) above the bank, a live river
+  below — water shader, emissive light (lantern flicker, fire light, diya reflection streaks and
+  light pools), particles in one draw call (fire sparks, golden dust) + GPU diyas, bloom at ¼ res,
+  colour grading (filmic curve, split toning, vignette, grain), bank mist, adaptive resolution.
+  Starts only near the screen; renders only while visible and playing; HTML still picture fallback.
+- River sound for both looks (`lib/river/river-sound.ts`, `river-controls.tsx`): off by default,
+  synthesised with Web Audio (body + swelling wash + stereo ripple babble), or a real recording via
+  `RIVER_AUDIO_SRC=/audio/<name>.mp3`; fades out off screen; nothing stored, no third party.
+- Shared pieces: `river-controls.tsx` (pause, sound, on-screen), `river-diyas.tsx`.
+- `/preview/river` shows both looks (development only; 404 in production).
+- Image script: optional crop (`MAP` third value).
+- Fixed: the first photo-look build never started WebGL in development (React StrictMode
+  double-mount left a "started/unmounted" ref set); each start now has its own cancel flag.
+
+**Verified**
+- `pnpm typecheck` ✔ · `pnpm lint` ✔ · `pnpm check` ✔ · `pnpm build` ✔.
+- Headless Chrome (SwiftShader, motion on) at 960 and 390 px: canvas fades in, water differs
+  between frames, no console errors; screenshots checked; grading tuned after the first look
+  (mist and bloom too strong).
+- Not verified: frame rate on real low-end phones (adaptive quality is in place), Safari/iOS
+  WebGL, how the synthesised sound sounds on phone speakers.
+
 ## 2026-12-23 — Brand kit from the owner's logo (gold tent + lotus on maroon)
 
 **What**
